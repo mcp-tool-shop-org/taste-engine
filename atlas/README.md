@@ -1,16 +1,14 @@
 # taste-engine: how it works
 
-Mapped at 2026-11-11 from commit 0d7f414 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 4bef1b0 by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (144 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 4 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
 
-## What changed since 2026-10-15 (a8298b1)
+## What changed since 2026-11-11 (0d7f414)
 
-- Release (.github/workflows/release.yml) is a new door. It starts when a release is published; or by hand. It runs test/. It builds src/.
-- package.json is now also read by .github/workflows/release.yml.
-- 1 file added and 4 changed content, across 2 parts.
+Nothing structural changed since 2026-11-11; 7 files changed content.
 
 ## What comes in
 
@@ -65,7 +63,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .claude/, .github/, canon/, docs/, migrations/, proving/, the repository root, samples/ and site/. Nothing in this repository writes to them.
+People write .github/, canon/, docs/, migrations/, proving/, the repository root and site/. Nothing in this repository writes to them. The data in .claude/ and samples/ is written by no code this map names.
 
 ## Where to start
 

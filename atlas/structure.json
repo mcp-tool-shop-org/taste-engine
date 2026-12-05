@@ -32,7 +32,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6f8c068c8d8733ff1921c8d9c67f1cfc3b443d81b760f3e71eefde4affe2a139",
+          "hash": "4c81b4b630471efd0a165f0c412e0ea8c05c224ee44706d5bbc25707bc03e718",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -157,6 +157,26 @@
         },
         {
           "hash": "4e543f03366cd276d443dc69b548ac599849e6ee5e03665260679dcbeb21840c",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "proving/bulk-accept.cjs"
         },
         {
@@ -447,11 +467,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "a920628e7bdf60bfeed0e4837437c39caa4e344a9c9e36f8223ccfb0d18f1eae",
+          "hash": "4955cdcba7923618fc3640db4ce5c949e1140824a1c3cca558c0397cc99436e7",
           "path": "package-lock.json"
         },
         {
-          "hash": "ec3db04c70e0ed1e132e3157a587db8963ac8acbdf215b8858450d27f90fb558",
+          "hash": "866c797ee862294b23ef33e526d564b9849ce6d73e547a3e28049db015d2d053",
           "path": "package.json"
         },
         {
@@ -460,6 +480,26 @@
         },
         {
           "hash": "a103b7e8048cf6ec0740f85c52ef9ffe91d4b70fb49a6c5ce85afd7298ad74d1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "vitest.config.ts"
         }
       ],
@@ -515,19 +555,103 @@
       "files": [
         {
           "hash": "528dec1d0d71f4d45fb24b533a53a22439e24fadd5b782f298066febcf276f89",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "0607a19c4f60b635244a906c7ad2424359b50e20c4a83bc140f202abce4a941e",
+          "hash": "2de9d46a24d0be6fe14fdaf6aa6a4e707f34d0b59b9a527605f7a8a000b6b6be",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "ede5fe47605b55555e8d3ed7b2eb904e0c9b03a975348882ae0a870ef5b98bb7",
+          "hash": "33d1816b17372082a9b63e2fa6c569bbed102abeffbda5a919eb2c9cc6623919",
           "path": "site/package.json"
         },
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -564,6 +688,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -572,11 +782,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "b4f3ac7bda3a8486a365920fc12c531935b4a3ed9de19580b2d9e5a4e559463b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -618,6 +855,21 @@
             "insertCandidateArtifact"
           ],
           "hash": "899e2b0a05e5ba1b2566b91f92974920b97cc22171d6fda25b5fc6afeb56537a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/core/types.ts",
             "src/db/schema.ts",
@@ -632,6 +884,12 @@
             "src/db/schema.ts",
             "src/util/timestamps.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "src/artifacts/candidate-artifacts.ts"
         },
         {
@@ -641,6 +899,21 @@
             "insertEvidence"
           ],
           "hash": "888251bcb626a3edea0535849f75a156fcb19d2b4ff6fe960b014d4f65d7bb68",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/core/types.ts",
             "src/db/schema.ts",
@@ -653,6 +926,12 @@
             "src/core/types.ts",
             "src/db/schema.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "src/artifacts/evidence.ts"
         },
         {
@@ -662,6 +941,21 @@
             "insertSourceArtifact"
           ],
           "hash": "4fe2b11cffdef2ca31aeadf3d4f68ac087a863b501d7fb4697061c313490d019",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/core/types.ts",
             "src/db/schema.ts",
@@ -677,6 +971,12 @@
             "src/db/schema.ts",
             "src/util/hashing.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/artifacts/source-artifacts.ts"
         },
@@ -742,6 +1042,21 @@
             "insertReviewFeedback"
           ],
           "hash": "6584fa36987101ae1e61a7b7f4a9abb764076bf25ff10f1e67004a8379c5c665",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/calibration/calibration-types.ts",
             "src/review/review-run-types.ts",
@@ -753,6 +1068,12 @@
             "src/core/ids.ts",
             "src/review/review-run-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/calibration/calibration-store.ts"
         },
@@ -770,6 +1091,21 @@
             "persistFindings"
           ],
           "hash": "96aba66dce409793dfddbd4d4a7908acd91ed2977179108398cd891368c8d3e3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/calibration/calibration-types.ts",
             "src/calibration/calibration-store.ts",
@@ -781,6 +1117,12 @@
             "src/calibration/calibration-types.ts",
             "src/core/ids.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/calibration/findings-engine.ts"
         },
@@ -816,6 +1158,21 @@
             "updateStatementLifecycle"
           ],
           "hash": "3435732bfd3291b41df4422698721ee1ac2406edc6d40bcede53f500a916a23b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/core/types.ts",
             "src/db/schema.ts",
@@ -829,6 +1186,12 @@
             "src/core/types.ts",
             "src/db/schema.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/canon/canon-store.ts"
         },
@@ -840,6 +1203,21 @@
             "listVersions"
           ],
           "hash": "d93a03be86fa43c00b358f1b62adb7f71b0f59878d38514c0f1f2220a44dffad",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/db/schema.ts",
             "src/core/ids.ts",
@@ -849,6 +1227,12 @@
             "src/core/ids.ts",
             "src/db/schema.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/canon/canon-version.ts"
         },
@@ -968,6 +1352,21 @@
             "curateResolveContradictionCommand"
           ],
           "hash": "7c95081b36cdb4b58bb6058933cbb8f905955f709b20d4ac0a45b7fb6133367a",
+          "importNames": [
+            {
+              "form": "type-import",
+              "line": 524,
+              "names": [
+                {
+                  "name": "Database",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/cli/config.ts",
             "src/db/sqlite.ts",
@@ -989,6 +1388,12 @@
             "src/db/sqlite.ts",
             "src/extraction/extraction-store.ts",
             "src/extraction/extraction-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/cli/commands/curate.ts"
         },
@@ -1280,6 +1685,21 @@
             "reviewShowCommand"
           ],
           "hash": "628bf239005e1c1475e373628caea8c765762d12416bda620985ac5e7436712c",
+          "importNames": [
+            {
+              "form": "type-import",
+              "line": 241,
+              "names": [
+                {
+                  "name": "Database",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/cli/config.ts",
             "src/db/sqlite.ts",
@@ -1301,6 +1721,12 @@
             "src/providers/ollama/ollama-provider.ts",
             "src/review/review-engine.ts",
             "src/review/review-store.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/cli/commands/review.ts"
         },
@@ -1398,6 +1824,20 @@
         },
         {
           "hash": "e4cc0e21440936fbaaa9579a066369271fc40aff1798f74275daa2399486e14f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "Command"
+                }
+              ],
+              "purl": "pkg:npm/commander",
+              "specifier": "commander",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/cli/commands/init.ts",
             "src/cli/commands/doctor.ts",
@@ -1440,6 +1880,12 @@
             "src/cli/commands/watchtower.ts",
             "src/cli/commands/workbench.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/commander"
+            }
+          ],
           "path": "src/cli/index.ts"
         },
         {
@@ -1462,9 +1908,29 @@
           "path": "src/core/types.ts"
         },
         {
-          "hash": "34fa2d7c80937f8cbf48b1c5edc754e5fd6e2ca91fffb9cc8f7467855b57baaf",
+          "hash": "0d9fba2aca3a11150d21a39a55e26667bf2be65d865573c7f63ef27dc3e0692f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/core/enums.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/core/validate.ts"
         },
@@ -1482,6 +1948,21 @@
             "rejectCandidate"
           ],
           "hash": "2c2043452226bd80b7fa62a045a910c2b38d9494e90e5937e33723b6e0f4c376",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/curation/curation-types.ts",
             "src/core/types.ts",
@@ -1503,6 +1984,12 @@
             "src/extraction/extraction-store.ts",
             "src/extraction/extraction-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/curation/curation-store.ts"
         },
@@ -1523,6 +2010,27 @@
             }
           ],
           "hash": "2eca51219460b5f8b255975160ecc5a3b3a82ad9d52c7b11a27ee9c444e30db0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "src/db/migrate.ts"
         },
         {
@@ -1543,6 +2051,26 @@
             }
           ],
           "hash": "4d60a16a61331a9645c5b4adb02d0ec274371662ee2274473e13f7aade636b7e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "src/db/sqlite.ts"
         },
         {
@@ -1551,6 +2079,21 @@
             "consolidateCandidates"
           ],
           "hash": "1f68567ed24f9fe8a81c79ba38122fa31eea97543b724e55cb47cc998f871efe",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/extraction/extraction-types.ts",
             "src/extraction/extraction-store.ts"
@@ -1559,6 +2102,12 @@
             "src/extraction/extraction-store.ts",
             "src/extraction/extraction-types.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "src/extraction/consolidation.ts"
         },
         {
@@ -1566,6 +2115,21 @@
             "runExtraction"
           ],
           "hash": "137cbcf69a8cd115f255c02454990015de12efd95c317f1adbeffe6ea3c3b004",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -1581,6 +2145,12 @@
             "src/extraction/extraction-types.ts",
             "src/extraction/pass-runner.ts",
             "src/providers/provider.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/extraction/extract.ts"
         },
@@ -1603,6 +2173,21 @@
             "updatePassResult"
           ],
           "hash": "d5e16df0a1fdfbee4a9566cf41291de116dc952f490f33a94808891609bd78a1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/extraction/extraction-types.ts",
             "src/core/enums.ts",
@@ -1614,6 +2199,12 @@
             "src/core/ids.ts",
             "src/extraction/extraction-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/extraction/extraction-store.ts"
         },
@@ -1625,10 +2216,30 @@
           "path": "src/extraction/extraction-types.ts"
         },
         {
-          "hash": "68e35db2a75627ef49066c4bfc5ff996db8ab00b4aa5cb51423432705566d850",
+          "hash": "aaf9bfafee7c18b47cb1c95996432296648bc2b6d0d1cf8a83f7bf8d76db5020",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/core/enums.ts",
             "src/extraction/extraction-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/extraction/extraction-validate.ts"
         },
@@ -1639,6 +2250,21 @@
             "runPass"
           ],
           "hash": "51386a58e07bdcd34f2f920adf328cc5ae52ef3983b283df714f961d872ae342",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -1658,6 +2284,12 @@
             "src/extraction/prompts.ts",
             "src/providers/provider.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/extraction/pass-runner.ts"
         },
@@ -1709,6 +2341,21 @@
             }
           ],
           "hash": "9256534af0e47ad15eeee122294224cad72fc81c03d0dbf3b40c5834fc1380fd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/gate/gate-types.ts",
@@ -1722,6 +2369,12 @@
             "src/providers/provider.ts",
             "src/review/review-engine.ts",
             "src/review/review-store.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/gate/gate-engine.ts"
         },
@@ -1772,6 +2425,33 @@
             }
           ],
           "hash": "8c8833e4b24eab89242d3671d83b4de9844aa1410d068f3ac49c9f1d87f9f4c9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/gate/policy-types.ts",
             "src/core/enums.ts",
@@ -1787,6 +2467,16 @@
             "src/gate/policy-types.ts",
             "src/util/json.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/gate/policy.ts"
         },
@@ -1802,10 +2492,31 @@
             }
           ],
           "hash": "22e119e905ea3c8ee5061bfe540ec102c8d5d95531a1e96e0d371c93ad269969",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "src/gate/policy-types.ts",
             "src/gate/policy.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/gate/rollout-report.ts"
         },
@@ -1814,6 +2525,21 @@
             "generateOnboardReport"
           ],
           "hash": "7a99a6e3eabf517f8a5fdcde621454fad905f56d9049abac3f8ea7eca42ab524",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/onboard/onboard-types.ts",
             "src/core/enums.ts",
@@ -1823,6 +2549,12 @@
             "src/canon/canon-store.ts",
             "src/core/enums.ts",
             "src/onboard/onboard-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/onboard/onboard-report.ts"
         },
@@ -1992,6 +2724,20 @@
             }
           ],
           "hash": "078785add154250107cfee95ac924d80c2f5ea5805c0c85ec7e7360449890aaa",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/org/org-types.ts",
             "src/cli/config.ts",
@@ -2003,6 +2749,12 @@
             "src/core/enums.ts",
             "src/gate/policy.ts",
             "src/org/org-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/org/org-engine.ts"
         },
@@ -2049,6 +2801,20 @@
             }
           ],
           "hash": "79659318275c6f32071b7e78dbcab16e6b94ebdd10b85c6097a59558902d6257",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/portfolio/portfolio-types.ts",
             "src/onboard/onboard-report.ts",
@@ -2060,6 +2826,12 @@
             "src/gate/policy.ts",
             "src/onboard/onboard-report.ts",
             "src/portfolio/portfolio-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/portfolio/portfolio-engine.ts"
         },
@@ -2123,6 +2895,33 @@
             "runRedirect"
           ],
           "hash": "d9345703705f68f8c66a7510efd16917e41bea585d0eec563a5655be0062b9a6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -2142,6 +2941,16 @@
             "src/review/canon-packet.ts",
             "src/review/review-store.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/redirect/redirect-engine.ts"
         },
@@ -2159,6 +2968,21 @@
             "formatPacketForPrompt"
           ],
           "hash": "49018b81fe7d1af6c26ba405df6f92692d0add4ad32e1790a5bc809ee01a4f4e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/core/types.ts",
             "src/core/enums.ts",
@@ -2176,6 +3000,12 @@
             "src/curation/curation-store.ts",
             "src/curation/curation-types.ts",
             "src/review/review-run-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/review/canon-packet.ts"
         },
@@ -2195,6 +3025,33 @@
             "runReview"
           ],
           "hash": "518336da252199ed536552bf902979e3077bc5cd501f57c3e4d38dc7abbf55a0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 32,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -2216,6 +3073,16 @@
             "src/review/review-store.ts",
             "src/review/verdict-synthesis.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/review/review-engine.ts"
         },
@@ -2251,6 +3118,21 @@
             "listReviewRuns"
           ],
           "hash": "ffdaa9e3e882d4d4285dc4bcd26df087fb71b7d1e541b3434a5d54cadbb25e7d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "src/review/review-run-types.ts",
             "src/core/types.ts",
@@ -2264,6 +3146,12 @@
             "src/core/types.ts",
             "src/review/review-run-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
           ],
           "path": "src/review/review-store.ts"
         },
@@ -2304,6 +3192,33 @@
             }
           ],
           "hash": "d60613281dfe67180f63a43663f8a6888a0d400d3345a72782b601df4e9e6207",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -2327,6 +3242,16 @@
             "src/revision/revision-prompts.ts",
             "src/revision/revision-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/revision/revision-engine.ts"
         },
@@ -2350,6 +3275,33 @@
             }
           ],
           "hash": "42a310436b51fd2f3129139d5c147e696fb57bc4bb7ad1c972f05de0d1c521d6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 29,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/providers/provider.ts",
             "src/core/types.ts",
@@ -2373,6 +3325,16 @@
             "src/revision/structural-prompts.ts",
             "src/revision/structural-types.ts",
             "src/util/timestamps.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/zod"
+            }
           ],
           "path": "src/revision/structural-engine.ts"
         },
@@ -2464,6 +3426,32 @@
             }
           ],
           "hash": "b19423c4300870a269cdc6b979cb96ac7d2fa7ad9be3d3feba7c1cd83b48f8cc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/express",
+              "specifier": "express",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/cors",
+              "specifier": "cors",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/org/org-engine.ts",
             "src/org/org-alerts.ts",
@@ -2482,6 +3470,16 @@
             "src/portfolio/portfolio-engine.ts",
             "src/watchtower/watchtower-engine.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/cors"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/express"
+            }
+          ],
           "path": "src/workbench/api.ts"
         },
         {
@@ -2489,8 +3487,28 @@
             "startWorkbench"
           ],
           "hash": "3c6cf82f7500ed22c1be5103ee01eeb854dee65c95fc9fd0c18f992070886ddd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/express",
+              "specifier": "express",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/workbench/api.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/express"
+            }
           ],
           "path": "src/workbench/server.ts"
         },
@@ -2595,14 +3613,84 @@
       "files": [
         {
           "hash": "fa5203ada5457e2eb36264ee0768fe0eb467296a27aab2d5a876fa5d44d0f3a7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/backup/backup-engine.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/backup/backup-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "0c0d3029f8721079116303bf12fdc81912a7adc941cd2e8bdfb20955d44a0bd5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2619,11 +3707,59 @@
             "src/db/migrate.ts",
             "src/review/review-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/calibration/calibration-store.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "21f83620989fea41db249d6788d62e891c2151c2cac0d3e85cc3cd669033a08b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2642,27 +3778,127 @@
             "src/db/migrate.ts",
             "src/review/review-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/calibration/findings-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "57cb0a3d6a3deb6d851b77309396629a73f41edef18c0482e1427dc1f7ff6a73",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/canon/canon-files.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/canon/canon-files.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "2181f77afd1815628f3af54adcad24036777a86775a4b3e1735e8dfdafd22de4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/cli/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/cli/config.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "83d149ecfd16b60d302bdda5c979d2a30c3a75d74a26c0f668435a5cdeb6dbef",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/cli/commands/init.ts",
             "src/cli/commands/ingest.ts",
@@ -2677,61 +3913,279 @@
             "src/cli/commands/init.ts",
             "src/db/sqlite.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/cli/ingest.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "db6d232960242d18534dfcf6b135e0e25522e7043f6c03e3865c713413c9f5df",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/cli/commands/init.ts",
             "src/cli/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/cli/init.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a8a1166c1ca48cac9426220f2a3bdcc974e36235f3aa17c0bc58f50abddfe07e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/cli/commands/init.ts",
             "src/cli/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/cli/startup.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "adbeddb95385d6bf1536d8e6373460f01c198e1a7ff286242c9a98b7f0fd755e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/cli/commands/status.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/cli/status.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "4e83e92379cbe89b381379a0ad75330092f25262c5029644065c2334920b8e78",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/core/enums.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/core/enums.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "2e9bd3fea5f7de946ff17c35d1a0bef839fc11a9c1001f9a23ef515002fc1a00",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/core/ids.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/core/ids.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "33ffb86d0dc831246d2e3bb2d7250f078991d46a20e4197c8bcb60e3eeeba8f9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/core/validate.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/core/validate.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a6b2e64142307be8f4d217d1eea7fd2b5429f72cbe1f4f73d05eb14da1905744",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2747,12 +4201,60 @@
             "src/db/migrate.ts",
             "src/extraction/extraction-store.ts",
             "src/extraction/extraction-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/curation/curation-store.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a40b5e60e4aceb5d02a25be4eef63453313194e19956bade0e054045112da481",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2770,20 +4272,116 @@
             "src/db/migrate.ts",
             "src/extraction/extraction-store.ts",
             "src/extraction/extraction-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/curation/freeze-integration.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "daae9cb528843c73946a14ee8057976556409f9c95ed7813dd5149daf932676f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/db/migrate.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/db/migrate.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "0dff28e1ab0161314955c915789a0d81de8ea6778196c7c5db60f3cc6f632409",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2802,11 +4400,59 @@
             "src/db/migrate.ts",
             "src/util/hashing.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/db/roundtrip.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "203b5c9183e5ea7356e4c03cdd0afa2e3ed59b7268ea79ed1e71c057541885e0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2819,11 +4465,59 @@
             "src/extraction/consolidation.ts",
             "src/extraction/extraction-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/extraction/consolidation.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "949f75349dd89490b1665316462bb23dffc60c787cb51a47559a2e9ca59e4b66",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2839,12 +4533,60 @@
             "src/extraction/extract.ts",
             "src/extraction/extraction-store.ts",
             "src/providers/provider.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/extraction/extract-integration.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a850f7a005c70b35304180244bf59a77964b25b44749bf320d70e5270d9aa825",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2857,27 +4599,112 @@
             "src/db/migrate.ts",
             "src/extraction/extraction-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/extraction/extraction-store.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "b01bf06e460887381ae1ce8cd5d2cf2fc621581467ed66252dd65b6bde7f546b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/extraction/extraction-validate.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/extraction/extraction-validate.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "f80fe3abc95ec99eb9f57cd9183d6e257b745d1a89e225383b0908241302131f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/extraction/pass-runner.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/extraction/pass-runner.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "c1aa5f253041c0c749e283253c8f47df7c31740cd57ac7bae4b0d859d98df07a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/extraction/prompts.ts",
             "src/extraction/extraction-types.ts"
@@ -2886,19 +4713,95 @@
             "src/extraction/extraction-types.ts",
             "src/extraction/prompts.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/extraction/prompts.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "6ae74448338d50fb35765e2df6a1dd40e0dd1b62cc32fe136a458addf1fee2bf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/gate/artifact-detector.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/gate/artifact-detector.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "607214691367c69698b2e8f910434dd5a719241f24772bf97ed0a307fba99aec",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2915,19 +4818,93 @@
             "src/gate/gate-types.ts",
             "src/providers/provider.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/gate/gate-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "1122352aef6bbfa6f94077cae90823fb2d4b6dba9800217ee511b4c853da19c0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/gate/gate-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/gate/gate-types.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "0d1b68f4de21856d362106caf21dfc0075d3599b750a691162ba6b00483d381a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2942,11 +4919,59 @@
             "src/gate/policy-types.ts",
             "src/gate/policy.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/gate/policy.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "4d8cf155b08c0c55e9192088d08839a1fdd74c053e30484f0f0a00e648e2844b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2965,11 +4990,59 @@
             "src/gate/rollout-report.ts",
             "src/review/review-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/gate/rollout-report.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "8a30416e4f99f70c9581a4d995749145adea01319d45a8ccb783b6a36652d569",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -2980,19 +5053,75 @@
             "src/db/migrate.ts",
             "src/onboard/onboard-report.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/onboard/onboard-report.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "dc099a3c7eaab4fd190193360311b5c64c711dfef95d09be129bfaf26e65e097",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/onboard/policy-presets.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/onboard/policy-presets.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "4a7213c852c1b42fbc6a2e8c33678ce3743fac81fb693f2131a6f6c1f9ee4ca1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/onboard/recommend.ts",
             "src/onboard/onboard-types.ts"
@@ -3001,19 +5130,83 @@
             "src/onboard/onboard-types.ts",
             "src/onboard/recommend.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/onboard/recommend.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a37fca9a246f757800b727d8269e54583f7b3a6a5d20a1c55def74bd30bc9a26",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/onboard/source-scanner.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/onboard/source-scanner.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "7f0e05b9a5f5cf7ace02c06766dfbb88060c6616963ebcbca3271e8c1835de0f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/org/org-actions.ts",
             "src/gate/policy.ts",
@@ -3026,29 +5219,113 @@
             "src/org/org-actions.ts",
             "src/util/json.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/org/org-actions.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a9d1a88be80b25acfe3ab36346a1815295257a01e0367001f7365c85c7f6306e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/org/org-alerts.ts",
             "src/org/org-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/org/org-alerts.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "b7a9d434f0fdb26eea582afb986296a46f806aa39e5afcdc537e2bb7e60828c3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/org/org-engine.ts",
             "src/org/org-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/org/org-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "3b2ed2dc72d449177ab6553a14f33bbc21447398acdb69724107b3da771ff09f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/org/repo-path.ts",
             "src/org/org-actions.ts",
@@ -3067,36 +5344,158 @@
             "src/util/json.ts",
             "src/workbench/api.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/org/repo-path.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "b63fa84238db862ebd8149b380a4e09e0f40fccce11128249bf5a0c5ab6484f4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/portfolio/portfolio-engine.ts",
             "src/portfolio/portfolio-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/portfolio/portfolio-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "48ac1eb9b249648d070ed5f19e719d0a279b7174b89246e35dc1aa8ccfe6b482",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/providers/ollama/ollama-health.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/providers/ollama-health.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "4c8d8da68bd511590df5c17aa5ab96a9fb16e6f4e6061c73e7ec9935bbfe5aac",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/providers/ollama/ollama-provider.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/providers/ollama-provider.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "954e60530144488d36c0d72dc96271793c852aff44a1efc502ed25c162fd7d1a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3115,11 +5514,59 @@
             "src/redirect/redirect-engine.ts",
             "src/review/review-engine.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/redirect/redirect-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "64e8addd8fbddfe04a82f4f784ec740c16306692808c19bbddcac1811c39d11d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3134,20 +5581,94 @@
             "src/db/migrate.ts",
             "src/review/canon-packet.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/review/canon-packet.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "43dcbbc7029c6de5c1f65b27d120318e545dd5adc89c19b85a0fe787c72f94a3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/review/dimension-prompts.ts",
             "src/review/review-run-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/review/dimension-prompts.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "6cbf151a399a23209256405b427f67868c99aa83bed00f93335c56ca6a782a13",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3166,11 +5687,59 @@
             "src/review/review-engine.ts",
             "src/review/review-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/review/review-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a3acd1b9ab3ad5ac82ba36fd3d69d4816a6b0838a1a0b7e7cf89d6d95e129c81",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3183,11 +5752,41 @@
             "src/db/migrate.ts",
             "src/review/review-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/review/review-store.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a536e9e320c8e13da0a31a3aa2ea7af16b86d9090e9e8893c22f35476feb6849",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/review/verdict-synthesis.ts",
             "src/review/review-run-types.ts"
@@ -3196,11 +5795,55 @@
             "src/review/review-run-types.ts",
             "src/review/verdict-synthesis.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/review/verdict-synthesis.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "8d4fdc823faf404baef9766f0a58e7d67da2efadbbc9b09f61f072651face0f0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3219,11 +5862,59 @@
             "src/review/review-engine.ts",
             "src/revision/revision-engine.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/revision/revision-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "8c6ca76f185b73d9d2c380b240f6ee337837e4945dfa11e0302d69fe731a947f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
@@ -3242,11 +5933,41 @@
             "src/review/review-engine.ts",
             "src/revision/structural-engine.ts"
           ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "test/revision/structural-engine.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "d4e4258729149cef8ee64c4f56578e3c3b53b0edfd2ea6fb3c5e1b63529b8134",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "src/watchtower/watchtower-engine.ts",
             "src/watchtower/watchtower-types.ts",
@@ -3256,6 +5977,12 @@
             "src/org/org-types.ts",
             "src/watchtower/watchtower-engine.ts",
             "src/watchtower/watchtower-types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "test/watchtower/watchtower-engine.test.ts",
           "testFramework": "vitest"
@@ -3877,9 +6604,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0d7f414fa44c65f86049d1173e5fc0df06ac9e4a",
+    "commit": "4bef1b049cde7d88ba38c0f31f308c9e0d2ff1d8",
     "tracked": 248
   },
   "landings": [
@@ -4000,7 +6727,220 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "@mcptoolshop/taste-engine",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "1.0.3"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "better-sqlite3",
+      "purl": "pkg:npm/better-sqlite3",
+      "range": "^12.11.1",
+      "version": "12.11.1",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "commander",
+      "purl": "pkg:npm/commander",
+      "range": "^13.1.0",
+      "version": "13.1.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "cors",
+      "purl": "pkg:npm/cors",
+      "range": "^2.8.6",
+      "version": "2.8.6",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "express",
+      "purl": "pkg:npm/express",
+      "range": "^5.3.0",
+      "version": "5.3.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "^4.6.7",
+      "version": "4.6.7",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/better-sqlite3",
+      "purl": "pkg:npm/%40types/better-sqlite3",
+      "range": "^7.6.13",
+      "version": "7.6.13",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/cors",
+      "purl": "pkg:npm/%40types/cors",
+      "range": "^2.8.19",
+      "version": "2.8.19",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/express",
+      "purl": "pkg:npm/%40types/express",
+      "range": "^5.0.6",
+      "version": "5.0.6",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.13.14",
+      "version": "22.19.15",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.8.2",
+      "version": "5.9.3",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "vite",
+      "purl": "pkg:npm/vite",
+      "range": "^7.3.8",
+      "version": "7.3.8",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.1",
+      "version": "0.42.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.3",
+      "version": "7.4.14",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/taste-engine",
+      "purl": "pkg:npm/%40mcptoolshop/taste-engine",
+      "repository": "https://github.com/mcp-tool-shop-org/taste-engine",
+      "version": "1.0.3"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
   "testFiles": 47,
