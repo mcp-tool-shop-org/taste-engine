@@ -72,7 +72,7 @@ export const ExtractedStatementCandidateSchema = z.object({
   evidence_refs: z.array(z.string()),
   status: z.enum(CANDIDATE_STATUSES),
   merged_into_id: z.string().nullable(),
-  created_at: z.string().datetime({ offset: true }),
+  created_at: z.iso.datetime({ offset: true }),
 });
 
 export const ContradictionFindingSchema = z.object({
@@ -84,7 +84,7 @@ export const ContradictionFindingSchema = z.object({
   evidence_refs: z.array(z.string()),
   severity: z.enum(CONTRADICTION_SEVERITIES),
   status: z.enum(CONTRADICTION_STATUSES),
-  created_at: z.string().datetime({ offset: true }),
+  created_at: z.iso.datetime({ offset: true }),
 });
 
 export const ExemplarNominationSchema = z.object({
@@ -96,7 +96,7 @@ export const ExemplarNominationSchema = z.object({
   why_it_matters: z.string().min(1),
   candidate_traits: z.array(z.string()),
   confidence: z.number().min(0).max(1),
-  created_at: z.string().datetime({ offset: true }),
+  created_at: z.iso.datetime({ offset: true }),
 });
 
 export const ExtractionRunSchema = z.object({
@@ -107,7 +107,7 @@ export const ExtractionRunSchema = z.object({
   model: z.string().min(1),
   passes: z.array(z.enum(PASS_TYPES)),
   status: z.enum(EXTRACTION_STATUSES),
-  started_at: z.string().datetime({ offset: true }),
-  completed_at: z.string().datetime({ offset: true }).nullable(),
+  started_at: z.iso.datetime({ offset: true }),
+  completed_at: z.iso.datetime({ offset: true }).nullable(),
   notes: z.string().nullable(),
 });

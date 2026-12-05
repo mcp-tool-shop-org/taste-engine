@@ -17,7 +17,7 @@ import {
 
 // ── Shared ─────────────────────────────────────────────────────
 
-const isoDatetime = z.string().datetime({ offset: true });
+const isoDatetime = z.iso.datetime({ offset: true });
 const nonEmptyString = z.string().min(1);
 const confidence = z.number().min(0).max(1).nullable();
 
@@ -154,7 +154,7 @@ export const TasteConfigSchema = z.object({
   canonDir: nonEmptyString,
   provider: z.object({
     kind: z.literal("ollama"),
-    baseUrl: z.string().url(),
+    baseUrl: z.url(),
     model: nonEmptyString,
   }),
 });
