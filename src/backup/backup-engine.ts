@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, copyFileSync, readdirSync, statSync } from "node:fs";
-import { join, basename } from "node:path";
+import { join, basename, resolve, dirname, sep, isAbsolute } from "node:path";
 import { now } from "../util/timestamps.js";
 import { readJson, writeJson } from "../util/json.js";
 import { InvalidRepoSlugError, resolveRepoDir } from "../org/repo-path.js";
@@ -150,10 +150,28 @@ export function restoreBackup(backupDir: string, targetDir: string, opts?: { dry
   const manifest = readJson<BackupManifest>(manifestPath)!;
   const restored: string[] = [];
   const skipped: string[] = [];
+  const resolvedBackupDir = resolve(backupDir);
+  const resolvedTargetDir = resolve(targetDir);
+  const backupPrefix = resolvedBackupDir.endsWith(sep) ? resolvedBackupDir : resolvedBackupDir + sep;
+  const targetPrefix = resolvedTargetDir.endsWith(sep) ? resolvedTargetDir : resolvedTargetDir + sep;
 
   for (const entry of manifest.contents) {
-    const src = join(backupDir, entry.relative_path);
-    const dest = join(targetDir, entry.relative_path);
+    if (
+      isAbsolute(entry.relative_path) ||
+      entry.relative_path.includes("\\") ||
+      entry.relative_path.includes("\0")
+    ) {
+      skipped.push(`${entry.relative_path} (unsafe path)`);
+      continue;
+    }
+
+    const src = resolve(resolvedBackupDir, entry.relative_path);
+    const dest = resolve(resolvedTargetDir, entry.relative_path);
+
+    if (!src.startsWith(backupPrefix) || !dest.startsWith(targetPrefix)) {
+      skipped.push(`${entry.relative_path} (unsafe path)`);
+      continue;
+    }
 
     if (!existsSync(src)) {
       skipped.push(`${entry.relative_path} (missing from backup)`);
@@ -166,7 +184,7 @@ export function restoreBackup(backupDir: string, targetDir: string, opts?: { dry
       continue;
     }
 
-    const destDir = join(dest, "..");
+    const destDir = dirname(dest);
     if (!existsSync(destDir)) mkdirSync(destDir, { recursive: true });
     copyFileSync(src, dest);
     restored.push(entry.relative_path);

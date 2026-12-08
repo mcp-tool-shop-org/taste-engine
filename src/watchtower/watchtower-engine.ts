@@ -75,7 +75,9 @@ export function computeDelta(prev: WatchtowerSnapshot, curr: WatchtowerSnapshot)
 
     // Policy changes per surface
     for (const [surface, currMode] of Object.entries(currRepo.surfaces)) {
-      const prevMode = prevRepo.surfaces[surface];
+      const prevMode = Object.hasOwn(prevRepo.surfaces, surface)
+        ? prevRepo.surfaces[surface]
+        : undefined;
       if (prevMode && prevMode !== currMode) {
         items.push({ category: "policy_changed", repo_slug: slug, surface, description: `${surface}: ${prevMode} -> ${currMode}`, previous: prevMode, current: currMode });
       }

@@ -56,6 +56,7 @@ export function getModeForArtifact(
       // Check glob match if specified
       if (surface.globs.length > 0) {
         const matches = surface.globs.some((g) => {
+          if (g.length === 0) return false;
           // Simple glob: just check if path contains the pattern
           const pattern = g.replace(/\*/g, "");
           return artifact.path.includes(pattern) || pattern === "";
@@ -72,6 +73,7 @@ export function getModeForArtifact(
 /** Check if a file path should be skipped. */
 export function shouldSkip(policy: GatePolicy, path: string): boolean {
   return policy.skip_globs.some((g) => {
+    if (g.length === 0) return false;
     const pattern = g.replace(/\*/g, "");
     return path.includes(pattern);
   });

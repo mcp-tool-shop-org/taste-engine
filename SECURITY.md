@@ -5,10 +5,11 @@
 | Version | Supported |
 |---------|-----------|
 | 1.0.x   | Yes       |
+| < 1.0   | No        |
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/mcp-tool-shop-org/taste-engine/security/advisories/new) or by email at **64996768+mcp-tool-shop@users.noreply.github.com**. Please do not open public issues for security vulnerabilities.
 
 Include:
 - Description of the vulnerability
@@ -16,13 +17,14 @@ Include:
 - Version affected
 - Potential impact
 
-### Response timeline
+### Response and Disclosure Timeline
 
 | Action | Target |
 |--------|--------|
-| Acknowledge report | 48 hours |
+| Acknowledge & initial triage | 48 hours |
 | Assess severity | 7 days |
 | Release fix | 30 days |
+| Coordinated public disclosure SLA | 90 days |
 
 ## Scope
 
