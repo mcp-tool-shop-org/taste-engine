@@ -156,7 +156,11 @@ export function restoreBackup(backupDir: string, targetDir: string, opts?: { dry
   const targetPrefix = resolvedTargetDir.endsWith(sep) ? resolvedTargetDir : resolvedTargetDir + sep;
 
   for (const entry of manifest.contents) {
-    if (isAbsolute(entry.relative_path)) {
+    if (
+      isAbsolute(entry.relative_path) ||
+      entry.relative_path.includes("\\") ||
+      entry.relative_path.includes("\0")
+    ) {
       skipped.push(`${entry.relative_path} (unsafe path)`);
       continue;
     }
