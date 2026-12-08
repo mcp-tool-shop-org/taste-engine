@@ -91,7 +91,10 @@ export function areSimilar(a: string, b: string, threshold: number = 0.7): boole
   const union = new Set([...setA, ...setB]).size;
 
   const jaccard = intersection / union;
-  return jaccard >= threshold;
+  const effectiveThreshold = Number.isNaN(threshold)
+    ? 0.7
+    : Math.max(0, Math.min(1, threshold));
+  return jaccard >= effectiveThreshold;
 }
 
 /** Normalize and tokenize a statement for comparison. */

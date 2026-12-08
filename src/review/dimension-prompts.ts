@@ -149,11 +149,17 @@ export function fillPrompt(
   template: string,
   vars: Record<string, string>,
 ): string {
-  let result = template;
-  for (const [key, value] of Object.entries(vars)) {
-    result = result.replace(new RegExp(`\\{\\{${key}\\}\\}`, "g"), value);
-  }
-  return result;
+  const keys = Object.keys(vars);
+  if (keys.length === 0) return template;
+
+  const escaped = keys
+    .sort((a, b) => b.length - a.length)
+    .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = new RegExp(`\\{\\{(${escaped.join("|")})\\}\\}`, "g");
+
+  return template.replace(pattern, (match, key: string) =>
+    Object.hasOwn(vars, key) ? vars[key] : match,
+  );
 }
 
 // ── Synthesis prompt ───────────────────────────────────────────

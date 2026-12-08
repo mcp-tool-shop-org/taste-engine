@@ -22,7 +22,8 @@ export function resolveRepoDir(portfolioDir: string, slug: unknown): string {
   const root = resolve(portfolioDir);
   const repoDir = resolve(root, slug);
   // The pattern already bars separators and '..'; this guards the join itself.
-  if (!repoDir.startsWith(root + sep)) {
+  const prefix = root.endsWith(sep) ? root : root + sep;
+  if (!repoDir.startsWith(prefix)) {
     throw new InvalidRepoSlugError("Invalid repo slug: resolves outside the portfolio directory");
   }
   return repoDir;

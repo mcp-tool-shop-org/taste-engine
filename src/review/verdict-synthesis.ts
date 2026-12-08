@@ -1,4 +1,5 @@
 import type { Verdict, DimensionRating, CollisionRating } from "../core/enums.js";
+import { DIMENSION_RATINGS, COLLISION_RATINGS } from "../core/enums.js";
 import type { DimensionEvaluation, LlmSynthesisOutput } from "./review-run-types.js";
 
 export type VerdictInput = {
@@ -229,16 +230,27 @@ export function buildVerdictContext(
  * Extract dimension ratings from evaluations, with fallback defaults.
  */
 export function extractRatings(evals: DimensionEvaluation[]): VerdictInput {
-  const get = (dim: string, fallback: string) => {
+  const getDim = (dim: string, fallback: DimensionRating): DimensionRating => {
     const e = evals.find((ev) => ev.dimension === dim);
-    return (e?.rating ?? fallback) as any;
+    const rating = e?.rating;
+    return rating && (DIMENSION_RATINGS as readonly string[]).includes(rating)
+      ? (rating as DimensionRating)
+      : fallback;
+  };
+
+  const getCollision = (dim: string, fallback: CollisionRating): CollisionRating => {
+    const e = evals.find((ev) => ev.dimension === dim);
+    const rating = e?.rating;
+    return rating && (COLLISION_RATINGS as readonly string[]).includes(rating)
+      ? (rating as CollisionRating)
+      : fallback;
   };
 
   return {
-    thesis_preservation: get("thesis_preservation", "mixed"),
-    pattern_fidelity: get("pattern_fidelity", "mixed"),
-    anti_pattern_collision: get("anti_pattern_collision", "minor"),
-    voice_naming_fit: get("voice_naming_fit", "mixed"),
+    thesis_preservation: getDim("thesis_preservation", "mixed"),
+    pattern_fidelity: getDim("pattern_fidelity", "mixed"),
+    anti_pattern_collision: getCollision("anti_pattern_collision", "minor"),
+    voice_naming_fit: getDim("voice_naming_fit", "mixed"),
   };
 }
 
