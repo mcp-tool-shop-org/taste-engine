@@ -13,6 +13,7 @@
   <a href="https://github.com/mcp-tool-shop-org/taste-engine/blob/main/LICENSE"><img src="https://img.shields.io/github/license/mcp-tool-shop-org/taste-engine" alt="license"></a>
   <a href="https://github.com/mcp-tool-shop-org/taste-engine"><img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen" alt="node version"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/taste-engine"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/taste-engine/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/projects/17785"><img src="https://www.bestpractices.dev/projects/17785/badge" alt="OpenSSF Best Practices"></a>
 </p>
 
 ---
