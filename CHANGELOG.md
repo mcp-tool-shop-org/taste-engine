@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-08
+
+### Security
+
+- **OpenSSF Scorecard & Best Practices hardening.** Added pinned SHA-locked GitHub Actions across CI, Pages, Scorecard, and Release workflows (`persist-credentials: false`, least-privilege permissions), added Dependabot automation, updated `SECURITY.md` with coordinated disclosure SLA and advisory reporting, and added `CONTRIBUTING.md`.
+- **Immutable release pipeline & supply-chain provenance.** Upgraded `release.yml` to draft-first immutable release staging with SHA-256 checksums, SLSA build provenance (`actions/attest-build-provenance`), keyless Cosign `.sigstore.json` signatures, and npm OIDC Trusted Publishing on Node 26.14.0.
+- **Dependency & path-safety hardening.** Upgraded `zod` (v4), `vitest` (v4), `better-sqlite3` (v12), `express`, and `site` overrides to clear HIGH/CRITICAL lockfile advisories, and tightened path/input validation in `restoreBackup` (rejecting backslash and null-byte traversal cross-platform), `repo-path`, `consolidation`, `policy`, `dimension-prompts`, `verdict-synthesis`, and `watchtower-engine`.
+
+### Added
+
+- **Property-based fuzzing suite.** Added `fast-check` fuzz tests (`test/fuzz/taste-engine.fuzz.test.ts`) covering backup path validation, policy/extraction/verdict synthesis, and core parsing invariants.
+
 ## [1.0.3] - 2026-10-15
 
 ### Fixed
