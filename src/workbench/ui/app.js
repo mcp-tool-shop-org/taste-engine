@@ -1,7 +1,7 @@
-import { createElement as h, useState, useEffect, Fragment } from 'https://esm.sh/react@18';
+import { createElement as h, useState, useEffect, useRef, useLayoutEffect, Fragment } from 'https://esm.sh/react@18';
 import { createRoot } from 'https://esm.sh/react-dom@18/client';
 
-const API = 'http://localhost:3200/api';
+const API = '/api';
 
 async function get(path) { return (await fetch(`${API}${path}`)).json(); }
 async function post(path, body) { return (await fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json(); }
@@ -35,8 +35,8 @@ function OrgMatrix({ onSelectRepo }) {
         h('th', null, 'Repo'), h('th', null, 'Canon'), h('th', null, 'Statements'), h('th', null, 'Gate'), h('th', null, 'Surfaces'), h('th', null, 'Risks'),
       )),
       h('tbody', null, data.statuses.map(r =>
-        h('tr', { key: r.slug, style: { cursor: 'pointer' }, onClick: () => onSelectRepo(r.slug) },
-          h('td', { style: { fontWeight: 600 } }, r.slug),
+        h('tr', { key: r.slug },
+          h('td', null, h('button', { type: 'button', className: 'action-btn', onClick: () => onSelectRepo(r.slug) }, r.slug)),
           h('td', null, h(Badge, { text: r.canon_confidence, className: r.canon_confidence })),
           h('td', null, r.statement_count),
           h('td', null, r.gate_ready ? 'Ready' : 'Not Ready'),
@@ -157,6 +157,24 @@ function ActionHistory({ onRollback }) {
 
 // ── Apply Modal ──────────────────────────────────────────────
 
+function Confirmation({ onClose, children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const opener = document.activeElement;
+    const dialog = ref.current;
+    dialog.showModal();
+    dialog.querySelector('textarea').focus();
+    return () => {
+      dialog.close();
+      opener?.focus();
+    };
+  }, []);
+  return h('dialog', {
+    ref, 'aria-labelledby': 'confirmation-title', 'aria-modal': true,
+    onCancel: onClose, onClick: e => { if (e.target === ref.current) onClose(); },
+  }, children);
+}
+
 function ApplyModal({ action, onClose, onConfirm }) {
   const [reason, setReason] = useState('');
   const [preview, setPreview] = useState(null);
@@ -170,15 +188,15 @@ function ApplyModal({ action, onClose, onConfirm }) {
 
   const toMode = action.description.includes('required') ? 'required' : 'warn';
 
-  return h('div', { className: 'modal-overlay', onClick: onClose },
+  return h(Confirmation, { onClose },
     h('div', { className: 'modal', onClick: e => e.stopPropagation() },
-      h('h2', null, 'Apply Action'),
+      h('h2', { id: 'confirmation-title' }, 'Apply Action'),
       h('div', { style: { marginBottom: 12 } },
         h('strong', null, `${action.repo_slug}/${action.surface}`), ': ',
         preview ? preview.policy_diff : 'Loading...',
       ),
       h('div', { style: { marginBottom: 8, color: '#8b949e' } }, action.description),
-      h('textarea', { placeholder: 'Reason for this action...', value: reason, onChange: e => setReason(e.target.value) }),
+      h('textarea', { 'aria-label': 'Reason', placeholder: 'Reason for this action...', value: reason, onChange: e => setReason(e.target.value) }),
       h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
         h('button', { className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
         h('button', { className: 'action-btn', disabled: !reason, onClick: () => onConfirm({ repo: action.repo_slug, surface: action.surface, to: toMode, reason }) }, 'Apply'),
@@ -192,14 +210,14 @@ function ApplyModal({ action, onClose, onConfirm }) {
 function RollbackModal({ action, onClose, onConfirm }) {
   const [reason, setReason] = useState('');
 
-  return h('div', { className: 'modal-overlay', onClick: onClose },
+  return h(Confirmation, { onClose },
     h('div', { className: 'modal', onClick: e => e.stopPropagation() },
-      h('h2', null, 'Rollback Action'),
+      h('h2', { id: 'confirmation-title' }, 'Rollback Action'),
       h('div', { style: { marginBottom: 12 } },
         h('strong', null, `${action.repo_slug}/${action.surface || ''}`), ': ',
         `${action.from_mode} -> ${action.to_mode}`,
       ),
-      h('textarea', { placeholder: 'Reason for rollback...', value: reason, onChange: e => setReason(e.target.value) }),
+      h('textarea', { 'aria-label': 'Reason', placeholder: 'Reason for rollback...', value: reason, onChange: e => setReason(e.target.value) }),
       h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
         h('button', { className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
         h('button', { className: 'action-btn danger', disabled: !reason, onClick: () => onConfirm({ id: action.id, reason }) }, 'Rollback'),

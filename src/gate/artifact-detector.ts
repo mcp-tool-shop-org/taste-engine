@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
-import { basename, extname } from "node:path";
+import { execSync } from "node:child_process";
+import { basename, extname, resolve } from "node:path";
 import type { ArtifactType } from "../core/enums.js";
 import type { DetectedArtifact } from "./gate-types.js";
 
@@ -101,19 +102,17 @@ export function detectArtifacts(paths: string[]): DetectedArtifact[] {
  * Returns absolute paths.
  */
 export function getChangedFiles(cwd: string, staged: boolean = false): string[] {
-  const { execSync } = require("node:child_process");
   try {
     const cmd = staged
       ? "git diff --cached --name-only --diff-filter=ACMR"
       : "git diff --name-only --diff-filter=ACMR HEAD";
     const output = execSync(cmd, { cwd, encoding: "utf-8" });
-    const { resolve } = require("node:path");
     return output
       .split("\n")
       .map((line: string) => line.trim())
       .filter((line: string) => line.length > 0)
       .map((line: string) => resolve(cwd, line));
   } catch {
-    return [];
+    throw new Error("Unable to determine changed files. Use --files.");
   }
 }

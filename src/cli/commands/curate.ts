@@ -21,6 +21,7 @@ import {
   createAcceptedTension,
   getAcceptedTensions,
 } from "../../curation/curation-store.js";
+import { getEvidenceForStatement } from "../../artifacts/evidence.js";
 import { writeCanonFile } from "../../canon/canon-files.js";
 import type { ExtractedStatementCandidate } from "../../extraction/extraction-types.js";
 import type { HardnessLevel, Scope } from "../../core/enums.js";
@@ -436,11 +437,13 @@ export async function canonFreezeCommand(opts: {
 
   // Write canon JSON file
   const statements = getStatements(db, project.id, { lifecycle: "accepted" });
-  const tensions = getAcceptedTensions(db, project.id);
+  const tensions = getAcceptedTensions(db, project.id, opts.label);
+  const evidence = statements.flatMap(s => getEvidenceForStatement(db, s.id));
+  const sources = new Set(evidence.map(ref => ref.source_artifact_id));
 
   // Build extended canon file with tensions
   const canonDir = join(root, config.canonDir);
-  writeCanonFile(canonDir, config.projectSlug, project.name, opts.label, statements, [], statements.length);
+  writeCanonFile(canonDir, config.projectSlug, project.name, opts.label, statements, evidence, sources.size, tensions);
 
   console.log(`Canon frozen: ${opts.label}`);
   console.log(`  Statements: ${result.statementCount}`);

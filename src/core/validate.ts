@@ -169,6 +169,12 @@ export const CanonFileSchema = z.object({
   }),
   statements: z.array(CanonStatementSchema),
   evidence: z.array(EvidenceRefSchema),
+  tensions: z.array(z.object({
+    id: nonEmptyString, project_id: nonEmptyString, canon_version: nonEmptyString,
+    title: z.string(), description: z.string(), resolution_note: z.string(),
+    severity: z.enum(["low", "medium", "high"]), created_at: isoDatetime,
+    related_statement_ids: z.array(z.string()), evidence_refs: z.array(z.string()),
+  })).optional(),
   metadata: z.object({
     generated_at: isoDatetime,
     source_count: z.number().int().min(0),

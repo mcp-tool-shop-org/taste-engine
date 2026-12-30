@@ -27,6 +27,7 @@ export async function runGate(
     canonVersion: string;
     artifacts: DetectedArtifact[];
     mode: EnforcementMode;
+    modeFor?: (artifact: DetectedArtifact) => EnforcementMode;
     callbacks?: GateCallbacks;
   },
 ): Promise<GateRunResult> {
@@ -36,6 +37,7 @@ export async function runGate(
 
   for (let i = 0; i < artifacts.length; i++) {
     const artifact = artifacts[i];
+    const effectiveMode = opts.modeFor?.(artifact) ?? mode;
     callbacks?.onArtifactStart?.(artifact, i, artifacts.length);
 
     try {
@@ -55,8 +57,11 @@ export async function runGate(
         candidate,
       });
 
+      if (effectiveMode === "required" && reviewResult.errors.length) {
+        throw new Error(reviewResult.errors.join(", "));
+      }
       const verdict = reviewResult.alignmentReview.verdict;
-      const gateResult = verdictToGateResult(verdict as any, mode);
+      const gateResult = verdictToGateResult(verdict as any, effectiveMode);
       const repairPath = verdictToRepairPath(verdict as any);
 
       // Build summary from observations
@@ -68,6 +73,7 @@ export async function runGate(
 
       const artifactResult: ArtifactGateResult = {
         artifact,
+        mode: effectiveMode,
         verdict: verdict as any,
         gate_result: gateResult,
         summary,
@@ -82,8 +88,9 @@ export async function runGate(
       errors.push(`${artifact.path}: ${msg}`);
       results.push({
         artifact,
+        mode: effectiveMode,
         verdict: "salvageable_drift" as any,
-        gate_result: "warn",
+        gate_result: effectiveMode === "required" ? "block" : "warn",
         summary: `Review failed: ${msg}`,
         repair_available: false,
         repair_path: null,
@@ -123,6 +130,7 @@ export function gateResultToJson(result: GateRunResult): string {
     artifacts: result.results.map((r) => ({
       path: r.artifact.path,
       type: r.artifact.artifact_type,
+      mode: r.mode ?? result.mode,
       verdict: r.verdict,
       gate: r.gate_result,
       repair: r.repair_path,
