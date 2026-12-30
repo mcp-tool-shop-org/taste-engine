@@ -19,6 +19,7 @@ export function writeCanonFile(
   statements: CanonStatement[],
   evidence: EvidenceRef[],
   sourceCount: number,
+  tensions: CanonFile["tensions"] = [],
 ): void {
   if (!existsSync(canonDir)) {
     mkdirSync(canonDir, { recursive: true });
@@ -28,6 +29,7 @@ export function writeCanonFile(
     project: { slug, name, version },
     statements,
     evidence,
+    tensions,
     metadata: {
       generated_at: now(),
       source_count: sourceCount,

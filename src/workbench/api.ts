@@ -1,5 +1,4 @@
 import express from "express";
-import cors from "cors";
 import { buildOrgStatus, buildPromotionQueue, buildDemotionQueue, buildOverrideHotspots, generateOrgRecommendations } from "../org/org-engine.js";
 import { generateOrgAlerts } from "../org/org-alerts.js";
 import { createAction, previewAction, applyAction, rollbackAction, getActions, getActionHistory } from "../org/org-actions.js";
@@ -9,7 +8,21 @@ import type { EnforcementMode } from "../gate/gate-types.js";
 
 export function createApi(portfolioDir: string, port: number = 3200) {
   const app = express();
-  app.use(cors());
+  app.use((req, res, next) => {
+    const host = req.get("host");
+    const origin = req.get("origin");
+    const local = ["localhost", "127.0.0.1"].some(name =>
+      host === `${name}:${req.socket.localPort}` || (req.socket.localPort === 80 && host === name));
+    const write = !["GET", "HEAD"].includes(req.method);
+    if (!local || (origin && origin !== `http://${host}`) ||
+        (write && (!req.is("application/json") || (req.get("sec-fetch-site") && !origin)))) {
+      res.status(403).json({ error: "Local same-origin JSON requests only" });
+      return;
+    }
+    res.set("Cross-Origin-Resource-Policy", "same-origin");
+    res.set("X-Frame-Options", "DENY");
+    next();
+  });
   app.use(express.json());
 
   // Reject a request-supplied repo slug that would leave portfolioDir before it reaches org-actions.

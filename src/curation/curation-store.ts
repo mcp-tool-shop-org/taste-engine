@@ -227,6 +227,10 @@ export function freezeCanon(
   label: string,
   notes?: string,
 ): FreezeResult {
+  return db.transaction(() => freezeSnapshot(db, projectId, label, notes))();
+}
+
+function freezeSnapshot(db: Database.Database, projectId: string, label: string, notes?: string): FreezeResult {
   const warnings: string[] = [];
 
   // Get accepted statements
@@ -249,6 +253,8 @@ export function freezeCanon(
   }
 
   // Get tensions
+  db.prepare("UPDATE accepted_tensions SET canon_version = ? WHERE project_id = ? AND canon_version = 'pending'")
+    .run(label, projectId);
   const tensions = getAcceptedTensions(db, projectId, label);
 
   // Get exemplars (from latest run)

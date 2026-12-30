@@ -15,6 +15,7 @@ export type DetectedArtifact = {
 
 export type ArtifactGateResult = {
   artifact: DetectedArtifact;
+  mode?: EnforcementMode;
   verdict: Verdict;
   gate_result: GateResult;
   summary: string;

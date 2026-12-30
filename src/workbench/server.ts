@@ -25,10 +25,10 @@ export function startWorkbench(portfolioDir: string, port: number = 3200) {
     res.sendFile(join(uiDir, "index.html"));
   });
 
-  const server = app.listen(port, () => {
+  const server = app.listen(port, "127.0.0.1", () => {
     console.log(`Taste Engine Operator Workbench`);
-    console.log(`  UI:  http://localhost:${port}`);
-    console.log(`  API: http://localhost:${port}/api`);
+    console.log(`  UI:  http://127.0.0.1:${port}`);
+    console.log(`  API: http://127.0.0.1:${port}/api`);
     console.log(`  Dir: ${portfolioDir}`);
     console.log();
     console.log("Press Ctrl+C to stop.");

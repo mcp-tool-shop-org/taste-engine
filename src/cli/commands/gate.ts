@@ -1,4 +1,5 @@
-import { resolve, join } from "node:path";
+import { existsSync } from "node:fs";
+import { resolve, relative, join } from "node:path";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isInitialized, loadConfig } from "../config.js";
@@ -29,47 +30,59 @@ export async function gateRunCommand(opts: {
 }): Promise<void> {
   const root = resolve(opts.root ?? process.cwd());
 
-  if (!isInitialized(root)) { console.log("Not initialized."); process.exitCode = 1; return; }
+  try {
+    await evaluateGate(root, opts);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.log(opts.json ? JSON.stringify({ overall: "error", errors: [message] }) : message);
+    process.exitCode = 1;
+  } finally {
+    closeDb();
+  }
+}
+
+async function evaluateGate(root: string, opts: Parameters<typeof gateRunCommand>[0]) {
+  if (!isInitialized(root)) throw new Error("Not initialized.");
   const config = loadConfig(root)!;
   const db = openDb(join(root, config.dbPath));
   migrate(db, MIGRATIONS_DIR);
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); process.exitCode = 1; return; }
+  if (!project) throw new Error("Project not found.");
+  const directory = tasteDir(root);
+  const policy = loadPolicy(directory);
+  const version = existsSync(join(directory, "gate-policy.json")) ? policy.canon_version : project.current_version;
+  const canonVersion = opts.canonVersion ?? version;
+  if (!canonVersion) throw new Error("No canon version. Run 'taste canon freeze' first.");
+  const mode = (opts.mode ?? policy.default_mode) as EnforcementMode;
+  if (!ENFORCEMENT_MODES.includes(mode)) throw new Error(`Invalid mode: ${mode}`);
 
-  const canonVersion = opts.canonVersion ?? project.current_version;
-  if (!canonVersion) { console.log("No canon version. Run 'taste canon freeze' first."); closeDb(); process.exitCode = 1; return; }
-
-  const mode: EnforcementMode = (opts.mode as EnforcementMode) ?? "advisory";
-  if (!(ENFORCEMENT_MODES as readonly string[]).includes(mode)) {
-    console.log(`Invalid mode: ${mode}. Use: ${ENFORCEMENT_MODES.join(", ")}`);
-    closeDb(); process.exitCode = 1; return;
-  }
-
-  // Detect artifacts
-  let filePaths: string[];
-  if (opts.files && opts.files.length > 0) {
-    filePaths = opts.files.map((f) => resolve(f));
-  } else {
-    filePaths = getChangedFiles(root, opts.staged);
-    if (filePaths.length === 0) {
-      console.log("No changed files detected. Use --files to specify explicitly.");
-      closeDb(); return;
+  const paths = opts.files?.length ? opts.files.map(f => resolve(root, f)) : getChangedFiles(root, opts.staged);
+  const artifacts = detectArtifacts(paths.filter(path => !shouldSkip(policy, relative(root, path))));
+  const modeFor = (artifact: typeof artifacts[number]) => {
+    const configured = getModeForArtifact(policy, { ...artifact, path: relative(root, artifact.path) });
+    if (opts.mode && ENFORCEMENT_MODES.indexOf(mode) < ENFORCEMENT_MODES.indexOf(configured)) {
+      throw new Error(policy.require_override_receipts
+        ? "Cannot lower enforcement. Record an explicit override receipt with taste gate override."
+        : "Cannot lower configured enforcement.");
     }
-  }
-
-  const artifacts = detectArtifacts(filePaths);
-  if (artifacts.length === 0) {
-    if (!opts.json) console.log("No supported artifacts found in changed files.");
-    closeDb(); return;
+    return opts.mode ? mode : configured;
+  };
+  const modes = new Set(artifacts.map(modeFor));
+  const effectiveMode = modes.size === 1 ? modeFor(artifacts[0]) : mode;
+  if (!artifacts.length) {
+    console.log(opts.json ? JSON.stringify({ overall: "pass", mode, canon_version: canonVersion,
+      summary: { checked: 0, passed: 0, warned: 0, blocked: 0 }, artifacts: [], errors: [] })
+      : "No supported artifacts found in changed files.");
+    return;
   }
 
   // Health check
   const provider = new OllamaProvider({ baseUrl: config.provider.baseUrl, model: config.provider.model });
   const health = await provider.healthCheck();
-  if (!health.ok) { console.log(`Ollama not available: ${health.detail}`); closeDb(); process.exitCode = 1; return; }
+  if (!health.ok) throw new Error(`Ollama not available: ${health.detail}`);
 
   if (!opts.json) {
-    console.log(`Taste Gate — ${mode} mode`);
+    console.log(`Taste Gate — ${effectiveMode} mode`);
     console.log(`Canon: ${canonVersion}`);
     console.log(`Artifacts: ${artifacts.length}`);
     console.log();
@@ -79,7 +92,8 @@ export async function gateRunCommand(opts: {
     projectId: project.id,
     canonVersion,
     artifacts,
-    mode,
+    mode: effectiveMode,
+    modeFor,
     callbacks: opts.json ? undefined : {
       onArtifactStart: (a, i, total) => {
         process.stdout.write(`  [${i + 1}/${total}] ${a.title} (${a.artifact_type})...`);
@@ -125,14 +139,8 @@ export async function gateRunCommand(opts: {
       console.log();
       for (const e of result.errors) console.log(`  ERROR: ${e}`);
     }
-
-    // Exit code for CI
-    if (mode === "required" && result.overall === "block") {
-      process.exitCode = 1;
-    }
   }
-
-  closeDb();
+  if (result.overall === "block" || result.errors.length) process.exitCode = 1;
 }
 
 // ── Policy Init ────────────────────────────────────────────────

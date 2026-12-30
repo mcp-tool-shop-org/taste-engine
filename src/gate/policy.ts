@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { minimatch } from "minimatch";
 import { z } from "zod";
 import type { GatePolicy, SurfacePolicy, OverrideReceipt } from "./policy-types.js";
 import { DEFAULT_POLICY } from "./policy-types.js";
@@ -32,17 +33,20 @@ const POLICY_FILE = "gate-policy.json";
 /** Load gate policy from .taste/ directory. Returns default if not found. */
 export function loadPolicy(tasteDir: string): GatePolicy {
   const path = join(tasteDir, POLICY_FILE);
-  if (!existsSync(path)) return DEFAULT_POLICY;
+  if (!existsSync(path)) return structuredClone(DEFAULT_POLICY);
 
-  const raw = readJson<unknown>(path);
-  if (!raw) return DEFAULT_POLICY;
-
+  const raw = JSON.parse(readFileSync(path, "utf8"));
   return GatePolicySchema.parse(raw);
 }
 
 /** Save gate policy to .taste/ directory. */
 export function savePolicy(tasteDir: string, policy: GatePolicy): void {
   writeJson(join(tasteDir, POLICY_FILE), policy);
+}
+
+function matchesPath(path: string, glob: string): boolean {
+  return !!glob && minimatch(path.replaceAll("\\", "/"), glob.endsWith("/") ? glob + "**" : glob,
+    { dot: true, nonegate: true, nocomment: true });
 }
 
 /** Get enforcement mode for a specific artifact, considering surface overrides. */
@@ -55,12 +59,7 @@ export function getModeForArtifact(
     if (surface.artifact_type === artifact.artifact_type) {
       // Check glob match if specified
       if (surface.globs.length > 0) {
-        const matches = surface.globs.some((g) => {
-          if (g.length === 0) return false;
-          // Simple glob: just check if path contains the pattern
-          const pattern = g.replace(/\*/g, "");
-          return artifact.path.includes(pattern) || pattern === "";
-        });
+        const matches = surface.globs.some(g => matchesPath(artifact.path, g));
         if (matches) return surface.mode;
       } else {
         return surface.mode;
@@ -72,11 +71,7 @@ export function getModeForArtifact(
 
 /** Check if a file path should be skipped. */
 export function shouldSkip(policy: GatePolicy, path: string): boolean {
-  return policy.skip_globs.some((g) => {
-    if (g.length === 0) return false;
-    const pattern = g.replace(/\*/g, "");
-    return path.includes(pattern);
-  });
+  return policy.skip_globs.some(g => matchesPath(path, g));
 }
 
 // ── Override Receipts ──────────────────────────────────────────
@@ -88,21 +83,7 @@ export function recordOverride(
   const id = newId();
   const ts = now();
 
-  // Use a simple table — create if not exists
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS override_receipts (
-      id TEXT PRIMARY KEY,
-      project_id TEXT NOT NULL,
-      artifact_path TEXT NOT NULL,
-      artifact_type TEXT NOT NULL,
-      original_verdict TEXT NOT NULL,
-      original_gate_result TEXT NOT NULL,
-      action TEXT NOT NULL CHECK(action IN ('bypass','defer_repair','accept_as_is')),
-      reason TEXT NOT NULL,
-      follow_up_artifact_id TEXT,
-      created_at TEXT NOT NULL
-    )
-  `);
+  if (!override.reason.trim()) throw new Error("Override receipt requires a reason");
 
   db.prepare(
     `INSERT INTO override_receipts (id, project_id, artifact_path, artifact_type, original_verdict, original_gate_result, action, reason, follow_up_artifact_id, created_at)

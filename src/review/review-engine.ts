@@ -103,7 +103,7 @@ export async function runReview(
   const packetText = formatPacketForPrompt(packet);
   const dimensionEvals: DimensionEvaluation[] = [];
 
-  for (const dim of DIMENSIONS) {
+  const responses = await Promise.all(DIMENSIONS.map(async (dim) => {
     opts.onDimensionStart?.(dim);
 
     const promptConfig = getDimensionPrompt(dim);
@@ -121,6 +121,10 @@ export async function runReview(
       schemaName: "LlmDimensionOutput",
     });
 
+    return { dim, result };
+  }));
+
+  for (const { dim, result } of responses) {
     if (!result.ok) {
       errors.push(`${dim}: ${result.error}`);
       // Insert a default "mixed" evaluation on failure

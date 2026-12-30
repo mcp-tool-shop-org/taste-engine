@@ -23,6 +23,8 @@ export type OrgAction = {
   applied_at: string | null;
   rolled_back_at: string | null;
   rollback_reason: string | null;
+  policy_before?: string;
+  policy_after?: string;
   created_at: string;
 };
 
@@ -176,9 +178,10 @@ export function applyAction(
   // Update action status
   action.status = "applied";
   action.applied_at = now();
-  saveActions(portfolioDir, actions);
-
   const policyAfter = JSON.stringify(loadPolicy(tasteDir));
+  action.policy_before = policyBefore;
+  action.policy_after = policyAfter;
+  saveActions(portfolioDir, actions);
 
   return {
     success: true,
@@ -207,13 +210,18 @@ export function rollbackAction(
   }
   const tasteDir = join(repoDir, ".taste");
 
-  if ((action.kind === "promote" || action.kind === "demote") && action.surface && action.from_mode) {
+  if ((action.kind === "promote" || action.kind === "demote") && action.surface) {
     const policy = loadPolicy(tasteDir);
-    const surface = policy.surfaces.find((s) => s.artifact_type === action.surface);
-    if (surface) {
-      surface.mode = action.from_mode;
-      savePolicy(tasteDir, policy);
+    const index = policy.surfaces.findIndex(s => s.artifact_type === action.surface);
+    if (index < 0 || policy.surfaces[index].mode !== action.to_mode) {
+      return { success: false, error: "Policy changed since application" };
     }
+    const prior = action.policy_before
+      ? (JSON.parse(action.policy_before) as typeof policy).surfaces.find(s => s.artifact_type === action.surface)?.mode
+      : action.from_mode;
+    if (prior) policy.surfaces[index].mode = prior;
+    else policy.surfaces.splice(index, 1);
+    savePolicy(tasteDir, policy);
   }
 
   action.status = "rolled_back";

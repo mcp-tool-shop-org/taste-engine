@@ -44,6 +44,19 @@ describe("org actions", () => {
 
   afterEach(() => { rmSync(tempDir, { recursive: true, force: true }); });
 
+  it("keeps both snapshots and removes new surfaces on rollback", () => {
+    const action = createAction(tempDir, {
+      kind: "promote", repo_slug: "test-repo", surface: "readme_section",
+      from_mode: null, to_mode: "required", reason: "ready", evidence: "queue",
+    });
+    const { receipt } = applyAction(tempDir, action.id);
+    const [entry] = getActionHistory(tempDir);
+    expect(JSON.parse(entry.policy_before!).surfaces).toHaveLength(2);
+    expect(JSON.parse(entry.policy_after!).surfaces).toHaveLength(3);
+    expect(rollbackAction(tempDir, action.id, "revert").success).toBe(true);
+    expect(loadPolicy(join(tempDir, "test-repo", ".taste"))).toEqual(JSON.parse(receipt!.policy_before));
+  });
+
   describe("createAction", () => {
     it("creates a proposed action", () => {
       const action = createAction(tempDir, {
