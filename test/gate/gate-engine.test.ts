@@ -1,6 +1,10 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import Database from "better-sqlite3";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gateRunCommand } from "../../src/cli/commands/gate.js";
+import { defaultConfig, saveConfig } from "../../src/cli/config.js";
 import { migrate } from "../../src/db/migrate.js";
 import { createProject, insertStatement } from "../../src/canon/canon-store.js";
 import { createCanonVersion, freezeCanonVersion } from "../../src/canon/canon-version.js";
@@ -10,6 +14,14 @@ import type { LlmProvider, HealthResult, CompletionInput, CompletionResult } fro
 
 const MIGRATIONS_DIR = join(__dirname, "..", "..", "migrations");
 
+vi.mock("../../src/providers/ollama/ollama-provider.js", () => ({
+  OllamaProvider: class {
+    name() { return "mock"; }
+    async healthCheck() { return { ok: true }; }
+    async completeJson() { return { ok: false, error: "private payload", model: "mock", elapsed_ms: 0 }; }
+  },
+}));
+
 class MockGateProvider implements LlmProvider {
   private responses: Map<string, unknown> = new Map();
   name() { return "mock"; }
@@ -17,6 +29,8 @@ class MockGateProvider implements LlmProvider {
   setResponse(task: string, data: unknown) { this.responses.set(task, data); }
   async completeJson<T>(input: CompletionInput): Promise<CompletionResult<T>> {
     const data = this.responses.get(input.task);
+    if (data instanceof Error) throw data;
+    if (data === null) return { ok: false, error: "private payload", model: "mock", elapsed_ms: 0 };
     if (!data) return { ok: false, error: `No mock for ${input.task}`, model: "mock", elapsed_ms: 0 };
     return { ok: true, data: data as T, model: "mock", elapsed_ms: 5 };
   }
@@ -59,6 +73,87 @@ describe("gate engine", () => {
   });
 
   afterEach(() => { db.close(); });
+
+  const artifact: DetectedArtifact = {
+    path: "README.md", title: "README", artifact_type: "readme_section", body: "# Good content",
+  };
+
+  it.each(["advisory", "warn", "required"] as const)("never passes an unavailable provider in %s", async mode => {
+    const result = await runGate(db, provider, { projectId, canonVersion: "v1", artifacts: [artifact], mode });
+    const expected = mode === "required" ? "block" : "warn";
+    expect(result.overall).toBe(expected);
+    expect(result.artifacts_passed).toBe(0);
+    expect(result.errors).toHaveLength(5);
+    expect(result.errors.every(error => error.startsWith("README.md: "))).toBe(true);
+    expect(result.results[0]).toMatchObject({ gate_result: expected, repair_available: false });
+    expect(gateResultToJson(result)).not.toContain("No mock for");
+  });
+
+  it.each([
+    ["review_pattern_fidelity", null, "pattern_fidelity: provider request failed"],
+    ["review_pattern_fidelity", { rating: "private payload" }, "pattern_fidelity: invalid output"],
+    ["review_synthesis", new Error("private payload"), "Synthesis failed: provider request failed"],
+    ["review_synthesis", { verdict: "private payload" }, "Synthesis parse error: invalid output"],
+  ] as const)("reports partial failure in %s (%s)", async (task, response, diagnostic) => {
+    mockAligned(provider);
+    provider.setResponse(task, response);
+    const result = await runGate(db, provider, { projectId, canonVersion: "v1", artifacts: [artifact], mode: "warn" });
+    expect(result.overall).toBe("warn");
+    expect(result.errors).toEqual([`README.md: ${diagnostic}`]);
+    expect(result.results[0].summary).toContain("Review incomplete");
+    expect(gateResultToJson(result)).not.toContain("private payload");
+  });
+
+  it("keeps a blocking verdict when synthesis fails in warn mode", async () => {
+    mockDrift(provider);
+    provider.setResponse("review_synthesis", null);
+    const result = await runGate(db, provider, { projectId, canonVersion: "v1", artifacts: [artifact], mode: "warn" });
+    expect(result.overall).toBe("block");
+    expect(result.errors).toEqual(["README.md: Synthesis failed: provider request failed"]);
+  });
+
+  it("uses each artifact's effective mode and keeps clean results independent", async () => {
+    const artifacts = ["first.md", "second.md", "clean.md"].map(path => ({ ...artifact, path }));
+    const result = await runGate(db, provider, {
+      projectId, canonVersion: "v1", artifacts, mode: "warn",
+      modeFor: a => a.path === "first.md" ? "required" : "advisory",
+      callbacks: { onArtifactStart: (_, i) => {
+        mockAligned(provider);
+        if (i < 2) provider.setResponse("review_synthesis", null);
+      } },
+    });
+    const json = JSON.parse(gateResultToJson(result));
+    expect(json.overall).toBe("block");
+    expect(json.summary).toEqual({ checked: 3, passed: 1, warned: 1, blocked: 1 });
+    expect(result.results.map(r => r.gate_result)).toEqual(["block", "warn", "pass"]);
+    expect(json.errors).toEqual(["first.md", "second.md"].map(path => `${path}: Synthesis failed: provider request failed`));
+  });
+
+  it.each(["advisory", "warn"])("exits nonzero with JSON diagnostics for a %s gate outage", async mode => {
+    const root = mkdtempSync(join(tmpdir(), "taste-gate-"));
+    const original = process.exitCode;
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const config = defaultConfig("test");
+      saveConfig(root, config);
+      await db.backup(join(root, config.dbPath));
+      writeFileSync(join(root, artifact.path), artifact.body);
+      process.exitCode = 0;
+      await gateRunCommand({ root, files: [artifact.path], canonVersion: "v1", mode, json: true });
+      expect(process.exitCode).toBe(1);
+      expect(log).toHaveBeenCalledTimes(1);
+      const output = log.mock.calls[0][0];
+      const json = JSON.parse(output);
+      expect(json.overall).toBe("warn");
+      expect(json.summary).toEqual({ checked: 1, passed: 0, warned: 1, blocked: 0 });
+      expect(json.errors).toHaveLength(5);
+      expect(output).not.toContain("private payload");
+    } finally {
+      log.mockRestore();
+      process.exitCode = original;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 
   it("passes aligned artifacts", async () => {
     mockAligned(provider);

@@ -2438,16 +2438,11 @@
           "failurePaths": [
             {
               "in": "runGate",
-              "kind": "throw",
-              "line": 61
-            },
-            {
-              "in": "runGate",
               "kind": "catch",
-              "line": 86
+              "line": 92
             }
           ],
-          "hash": "96bd246146cd8598b1a5005b37eea9c142be1ec98e7341242f84aed635174bd9",
+          "hash": "d64ab5b398acd23541d51e7da6bc0f5abf6ea60dbb91d1184c978aab51f6b103",
           "importNames": [
             {
               "form": "import",
@@ -3152,7 +3147,14 @@
           "exports": [
             "runReview"
           ],
-          "hash": "49c2c8122ab6ce554afe03ff742f091d7fc6c27769bbbeee4e43700879dd6363",
+          "failurePaths": [
+            {
+              "in": "complete",
+              "kind": "catch",
+              "line": 88
+            }
+          ],
+          "hash": "3155c56b8666b8a8b8f36b09a22c81671a42643e85abf1b00cbbaafb50898969",
           "importNames": [
             {
               "form": "import",
@@ -5143,7 +5145,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "607214691367c69698b2e8f910434dd5a719241f24772bf97ed0a307fba99aec",
+          "hash": "78eaec9283fcb518d531158eb773b72946d416f312cfdda9f11b727942892605",
           "importNames": [
             {
               "form": "import",
@@ -5163,6 +5165,9 @@
                 },
                 {
                   "name": "afterEach"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
@@ -5183,6 +5188,8 @@
             }
           ],
           "importOrder": [
+            "src/cli/commands/gate.ts",
+            "src/cli/config.ts",
             "src/db/migrate.ts",
             "src/canon/canon-store.ts",
             "src/canon/canon-version.ts",
@@ -5193,6 +5200,8 @@
           "importsFiles": [
             "src/canon/canon-store.ts",
             "src/canon/canon-version.ts",
+            "src/cli/commands/gate.ts",
+            "src/cli/config.ts",
             "src/db/migrate.ts",
             "src/gate/gate-engine.ts",
             "src/gate/gate-types.ts",
@@ -7278,7 +7287,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "11c27bd2ea509183053c94e20b63467f5208fca4",
+    "commit": "d45fdfe906dcba64d1053187e74876dd5224a321",
     "tracked": 257
   },
   "landings": [
@@ -7331,6 +7340,12 @@
         },
         {
           "by": "test/gate/cli-policy.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "test/gate/gate-engine.test.ts",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true

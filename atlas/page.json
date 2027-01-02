@@ -34,7 +34,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 3,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -42,24 +42,32 @@
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "README.md is now also read by test/gate/gate-engine.test.ts.",
+        "subjects": [
+          "README.md",
+          "test/gate/gate-engine.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
+        "sentence": "3 files changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "925f54929076d29cff0558238ea0679046eb6f4c",
-      "generatedAt": "2027-01-02T03:10:09.878Z"
+      "commit": "11c27bd2ea509183053c94e20b63467f5208fca4",
+      "generatedAt": "2027-01-02T04:37:16.622Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "11c27bd2ea509183053c94e20b63467f5208fca4",
-  "defaultBranch": "perf/calibration-utility",
+  "commit": "d45fdfe906dcba64d1053187e74876dd5224a321",
+  "defaultBranch": "fix/gate-review-errors",
   "derived": "11 parts, mostly TypeScript (148 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
   "doors": [
     {
@@ -233,7 +241,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T04:37:16.622Z",
+  "generatedAt": "2027-01-02T06:53:12.863Z",
   "limits": [
     "7 reads use paths built at run time and are not named here.",
     "15 writes and 75 reads go to a path their caller passes, not to this repository.",
