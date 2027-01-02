@@ -55,26 +55,32 @@ export async function runGate(
         projectId,
         canonVersion,
         candidate,
+        safeDiagnostics: true,
       });
 
-      if (effectiveMode === "required" && reviewResult.errors.length) {
-        throw new Error(reviewResult.errors.join(", "));
-      }
       const verdict = reviewResult.alignmentReview.verdict;
-      const gateResult = verdictToGateResult(verdict as any, effectiveMode);
-      const repairPath = verdictToRepairPath(verdict as any);
+      let gateResult = verdictToGateResult(verdict, effectiveMode);
+      const incomplete = reviewResult.errors.length > 0;
+      if (incomplete) {
+        for (const error of reviewResult.errors) errors.push(`${artifact.path}: ${error}`);
+        if (effectiveMode === "required") gateResult = "block";
+        else if (gateResult === "pass") gateResult = "warn";
+      }
+      const repairPath = incomplete ? null : verdictToRepairPath(verdict);
 
       // Build summary from observations
-      const observations = getObservations(db, reviewResult.alignmentReview.id);
+      const observations = incomplete ? [] : getObservations(db, reviewResult.alignmentReview.id);
       const driftObs = observations.filter((o) => o.kind === "drift" || o.kind === "conflict");
-      const summary = driftObs.length > 0
-        ? driftObs.map((o) => o.text).join("; ")
-        : reviewResult.alignmentReview.summary;
+      const summary = incomplete
+        ? "Review incomplete. Resolve review errors and retry."
+        : driftObs.length > 0
+          ? driftObs.map((o) => o.text).join("; ")
+          : reviewResult.alignmentReview.summary;
 
       const artifactResult: ArtifactGateResult = {
         artifact,
         mode: effectiveMode,
-        verdict: verdict as any,
+        verdict,
         gate_result: gateResult,
         summary,
         repair_available: repairPath !== null,

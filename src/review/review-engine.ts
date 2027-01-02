@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import type { LlmProvider } from "../providers/provider.js";
+import type { CompletionInput, CompletionResult, LlmProvider } from "../providers/provider.js";
 import type { CandidateArtifact, AlignmentReview } from "../core/types.js";
 import type {
   Dimension,
@@ -71,12 +71,24 @@ export async function runReview(
     projectId: string;
     canonVersion: string;
     candidate: CandidateArtifact;
+    /** Gate diagnostics and fallback judgments must not echo provider payloads. */
+    safeDiagnostics?: boolean;
     onDimensionStart?: (dim: Dimension) => void;
     onDimensionComplete?: (dim: Dimension, rating: string) => void;
   },
 ): Promise<ReviewResult> {
   const { projectId, canonVersion, candidate } = opts;
   const errors: string[] = [];
+
+  async function complete<T>(input: CompletionInput): Promise<CompletionResult<T>> {
+    if (!opts.safeDiagnostics) return provider.completeJson<T>(input);
+    try {
+      const result = await provider.completeJson<T>(input);
+      return result.ok ? result : { ...result, error: "provider request failed" };
+    } catch {
+      return { ok: false, error: "provider request failed", model: provider.name(), elapsed_ms: 0 };
+    }
+  }
 
   // Step 1: Build canon packet
   const packet = buildCanonPacket(
@@ -114,7 +126,7 @@ export async function runReview(
       canonPacket: packetText,
     });
 
-    const result = await provider.completeJson<LlmDimensionOutput>({
+    const result = await complete<LlmDimensionOutput>({
       task: `review_${dim}`,
       system: promptConfig.system,
       prompt,
@@ -144,7 +156,8 @@ export async function runReview(
 
     const parsed = LlmDimensionSchema.safeParse(result.data);
     if (!parsed.success) {
-      errors.push(`${dim}: invalid output — ${parsed.error.message}`);
+      const detail = opts.safeDiagnostics ? "invalid output" : `invalid output — ${parsed.error.message}`;
+      errors.push(`${dim}: ${detail}`);
       const fallback = insertDimensionEval(db, {
         review_run_id: reviewRun.id,
         dimension: dim,
@@ -152,7 +165,7 @@ export async function runReview(
         judgment: "Invalid model output",
         confidence: 0,
         evidence_statement_ids: [],
-        notes: [`Parse error: ${parsed.error.message}`],
+        notes: [opts.safeDiagnostics ? detail : `Parse error: ${parsed.error.message}`],
       });
       dimensionEvals.push(fallback);
       opts.onDimensionComplete?.(dim, "error");
@@ -198,7 +211,7 @@ export async function runReview(
   let suggestions: Array<{ action: RevisionAction; target_excerpt: string | null; guidance: string }> = [];
   let modelVerdict: string | undefined;
 
-  const synthResult = await provider.completeJson<LlmSynthesisOutput>({
+  const synthResult = await complete<LlmSynthesisOutput>({
     task: "review_synthesis",
     system: SYNTHESIS_SYSTEM,
     prompt: synthesisPrompt,
@@ -225,7 +238,7 @@ export async function runReview(
         guidance: s.guidance,
       }));
     } else {
-      errors.push(`Synthesis parse error: ${synthParsed.error.message}`);
+      errors.push(opts.safeDiagnostics ? "Synthesis parse error: invalid output" : `Synthesis parse error: ${synthParsed.error.message}`);
     }
   } else {
     errors.push(`Synthesis failed: ${synthResult.error}`);
