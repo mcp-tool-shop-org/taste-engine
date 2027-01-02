@@ -21,26 +21,26 @@ export async function redirectRunCommand(opts: {
 }): Promise<void> {
   const root = resolve(opts.root ?? process.cwd());
 
-  if (!isInitialized(root)) { console.log("Not initialized."); process.exitCode = 1; return; }
+  if (!isInitialized(root)) { console.error("Not initialized."); process.exitCode = 1; return; }
   const config = loadConfig(root)!;
   const db = openDb(join(root, config.dbPath));
   migrate(db, MIGRATIONS_DIR);
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); process.exitCode = 1; return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const canonVersion = opts.canonVersion ?? project.current_version;
-  if (!canonVersion) { console.log("No canon version."); closeDb(); process.exitCode = 1; return; }
+  if (!canonVersion) { console.error("No canon version."); closeDb(); process.exitCode = 1; return; }
 
   const allCandidates = getCandidateArtifacts(db, project.id);
   const candidate = allCandidates.find((c) => c.id === opts.artifact || c.id.startsWith(opts.artifact));
-  if (!candidate) { console.log(`Candidate not found: ${opts.artifact}`); closeDb(); process.exitCode = 1; return; }
+  if (!candidate) { console.error(`Candidate not found: ${opts.artifact}`); closeDb(); process.exitCode = 1; return; }
 
   const review = getAlignmentReview(db, candidate.id);
-  if (!review) { console.log("No review found."); closeDb(); process.exitCode = 1; return; }
+  if (!review) { console.error("No review found."); closeDb(); process.exitCode = 1; return; }
 
   const provider = new OllamaProvider({ baseUrl: config.provider.baseUrl, model: config.provider.model });
   const health = await provider.healthCheck();
-  if (!health.ok) { console.log(`Ollama not available: ${health.detail}`); closeDb(); process.exitCode = 1; return; }
+  if (!health.ok) { console.error(`Ollama not available: ${health.detail}`); closeDb(); process.exitCode = 1; return; }
 
   console.log(`Goal Redirection: ${candidate.title}`);
   console.log(`Source verdict: ${review.verdict}`);
@@ -52,7 +52,8 @@ export async function redirectRunCommand(opts: {
   });
 
   if (result.errors.length > 0) {
-    for (const e of result.errors) console.log(`  ERROR: ${e}`);
+    process.exitCode = 1;
+    for (const e of result.errors) console.error(`  ERROR: ${e}`);
     closeDb();
     return;
   }

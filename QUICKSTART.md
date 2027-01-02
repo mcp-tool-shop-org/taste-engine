@@ -17,7 +17,7 @@ npm install -g @mcptoolshop/taste-engine
 ## 1. Initialize
 
 ```bash
-mkdir my-project && cd my-project
+cd my-project  # existing repository with the source documents below
 taste init my-project
 taste doctor   # verify Ollama is reachable
 ```
@@ -50,7 +50,7 @@ Review what was extracted:
 taste curate queue              # see all pending candidates
 taste curate inspect <id>       # look at one in detail
 taste curate accept <id>        # accept into canon
-taste curate reject <id>        # reject with reason
+taste curate reject <id> --reason "Out of scope" # reject with reason
 taste curate accept-all         # accept everything (fast path)
 ```
 
@@ -59,7 +59,7 @@ taste curate accept-all         # accept everything (fast path)
 Lock a versioned snapshot:
 
 ```bash
-taste canon freeze --label v1
+taste canon freeze --label canon-v1
 ```
 
 ## 6. Set Up the Gate
@@ -82,12 +82,12 @@ The gate scores each artifact against your frozen canon and reports: PASS, WARN,
 
 ## 8. Review and Repair (Optional)
 
-For deeper analysis on specific artifacts:
+Review a file against the current frozen canon. For repair or redirection, replace `<candidate-id>` with the Candidate ID printed by the review.
 
 ```bash
-taste review run docs/new-feature.md    # full 4-dimension review
-taste repair run docs/new-feature.md    # structural repair suggestions
-taste redirect run docs/off-topic.md    # full goal redirection
+taste review run --file docs/new-feature.md --type feature_brief --purpose "Explain the feature"    # full 4-dimension review
+taste repair run --artifact <candidate-id>    # structural repair suggestions
+taste redirect run --artifact <candidate-id>    # full goal redirection
 ```
 
 ## Portfolio Mode

@@ -25,7 +25,7 @@ const MIGRATIONS_DIR = join(__dirname, "..", "..", "..", "migrations");
 
 function ensureInit(root: string) {
   if (!isInitialized(root)) {
-    console.log("Not initialized. Run: taste init <slug>");
+    console.error("Not initialized. Run: taste init <slug>");
     process.exitCode = 1;
     return null;
   }
@@ -48,7 +48,7 @@ export async function extractRunCommand(opts: {
 
   const project = getProject(db, config.projectSlug);
   if (!project) {
-    console.log(`Project "${config.projectSlug}" not found.`);
+    console.error(`Project "${config.projectSlug}" not found.`);
     closeDb();
     process.exitCode = 1;
     return;
@@ -56,8 +56,8 @@ export async function extractRunCommand(opts: {
 
   const sources = getSourceArtifacts(db, project.id);
   if (sources.length === 0) {
-    console.log("No source artifacts found. Ingest sources first.");
-    console.log("Use: taste ingest <path> to add source artifacts.");
+    console.error("No source artifacts found. Ingest sources first.");
+    console.error("Use: taste ingest <path> to add source artifacts.");
     closeDb();
     process.exitCode = 1;
     return;
@@ -69,8 +69,8 @@ export async function extractRunCommand(opts: {
     passes = opts.passes.split(",").map((p) => p.trim()) as PassType[];
     const invalid = passes.filter((p) => !(PASS_TYPES as readonly string[]).includes(p));
     if (invalid.length > 0) {
-      console.log(`Invalid passes: ${invalid.join(", ")}`);
-      console.log(`Valid: ${PASS_TYPES.join(", ")}`);
+      console.error(`Invalid passes: ${invalid.join(", ")}`);
+      console.error(`Valid: ${PASS_TYPES.join(", ")}`);
       closeDb();
       process.exitCode = 1;
       return;
@@ -87,7 +87,7 @@ export async function extractRunCommand(opts: {
   // Health check first
   const health = await provider.healthCheck();
   if (!health.ok) {
-    console.log(`Ollama not available: ${health.detail}`);
+    console.error(`Ollama not available: ${health.detail}`);
     closeDb();
     process.exitCode = 1;
     return;
@@ -120,7 +120,7 @@ export async function extractRunCommand(opts: {
       const status = pr.errors.length > 0 ? "ERRORS" : "done";
       console.log(` ${status}${counts ? ` (${counts})` : ""}`);
       for (const err of pr.errors) {
-        console.log(`    ERROR: ${err}`);
+        console.error(`    ERROR: ${err}`);
       }
     },
   });
@@ -132,7 +132,8 @@ export async function extractRunCommand(opts: {
     console.log(`  Generic/low-confidence: ${result.consolidation.generic_flagged}`);
   }
   if (result.totalErrors > 0) {
-    console.log(`  Errors: ${result.totalErrors}`);
+    console.error(`  Errors: ${result.totalErrors}`);
+    process.exitCode = 1;
   }
 
   console.log();
@@ -151,7 +152,7 @@ export async function extractStatusCommand(opts?: { root?: string }): Promise<vo
   migrate(db, MIGRATIONS_DIR);
 
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const run = getLatestExtractionRun(db, project.id);
   if (!run) {
@@ -216,7 +217,7 @@ export async function extractCandidatesCommand(opts: {
   migrate(db, MIGRATIONS_DIR);
 
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const run = getLatestExtractionRun(db, project.id);
   if (!run) { console.log("No extraction runs."); closeDb(); return; }
@@ -258,7 +259,7 @@ export async function extractContradictionsCommand(opts?: { root?: string }): Pr
   migrate(db, MIGRATIONS_DIR);
 
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const run = getLatestExtractionRun(db, project.id);
   if (!run) { console.log("No extraction runs."); closeDb(); return; }
@@ -294,7 +295,7 @@ export async function extractExemplarsCommand(opts?: { root?: string }): Promise
   migrate(db, MIGRATIONS_DIR);
 
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const run = getLatestExtractionRun(db, project.id);
   if (!run) { console.log("No extraction runs."); closeDb(); return; }

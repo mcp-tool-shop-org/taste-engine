@@ -34,7 +34,7 @@ npm install -g @mcptoolshop/taste-engine
 
 ```bash
 # Initialize a project
-taste init my-project --root ./my-project
+taste init my-project
 
 # Check environment health
 taste doctor
@@ -50,10 +50,10 @@ taste curate queue
 taste curate accept <id>
 
 # Freeze canon version
-taste curate freeze --tag v1
+taste canon freeze --label canon-v1
 
 # Review an artifact against curated canon
-taste review run path/to/artifact.md
+taste review run --file path/to/artifact.md --type feature_brief --purpose "Explain the feature"
 
 # Run the workflow gate on changed files
 taste gate run
@@ -93,7 +93,7 @@ taste gate run
 | `taste ingest` | स्रोत सामग्री को शामिल करें। |
 | `taste canon` | कैनन की स्थिति और प्रबंधन। |
 | `taste extract` | "रन एक्सट्रैक्शन (रन निष्कर्षण) करें, और संभावित उम्मीदवारों, विरोधाभासों और उदाहरणों को देखें।" |
-| `taste curate` | पंक्ति, स्वीकार करें, अस्वीकार करें, संपादित करें, विलय करें, स्थिर करें। |
+| `taste curate` | पंक्ति, स्वीकार करें, अस्वीकार करें, संपादित करें, विलय करें |
 | `taste review` | चलाए गए कार्यों की समीक्षा करें, परिणामों की सूची देखें, और डेटा पैकेटों का अवलोकन करें। |
 | `taste calibrate` | प्रतिक्रिया, सारांश, कथन, निष्कर्ष। |
 | `taste revise` | "परिवर्तन (पैच) की समीक्षा को फिर से किया गया।" |

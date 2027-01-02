@@ -27,7 +27,7 @@ const MIGRATIONS_DIR = join(__dirname, "..", "..", "..", "migrations");
 
 function setup(root: string) {
   if (!isInitialized(root)) {
-    console.log("Not initialized. Run: taste init <slug>");
+    console.error("Not initialized. Run: taste init <slug>");
     process.exitCode = 1;
     return null;
   }
@@ -36,7 +36,7 @@ function setup(root: string) {
   migrate(db, MIGRATIONS_DIR);
   const project = getProject(db, config.projectSlug);
   if (!project) {
-    console.log(`Project "${config.projectSlug}" not found.`);
+    console.error(`Project "${config.projectSlug}" not found.`);
     closeDb();
     process.exitCode = 1;
     return null;
@@ -50,21 +50,21 @@ export async function reviewRunCommand(opts: {
   artifact?: string;
   type: string;
   purpose: string;
-  canonVersion: string;
+  canonVersion?: string;
 }): Promise<void> {
   const root = resolve(opts.root ?? process.cwd());
   const ctx = setup(root);
   if (!ctx) return;
   const { config, db, project } = ctx;
 
-  if (!project.current_version && !opts.canonVersion) {
-    console.log("No canon version frozen yet. Run 'taste canon freeze' first.");
+  const canonVersion = opts.canonVersion || project.current_version;
+  if (!canonVersion) {
+    console.error("No canon version frozen yet. Run 'taste canon freeze' first.");
     closeDb();
     process.exitCode = 1;
     return;
   }
 
-  const canonVersion = opts.canonVersion ?? project.current_version!;
   const artifactType = opts.type as ArtifactType;
 
   // Get or create candidate artifact
@@ -72,7 +72,7 @@ export async function reviewRunCommand(opts: {
   if (opts.file) {
     const absPath = resolve(opts.file);
     if (!existsSync(absPath)) {
-      console.log(`File not found: ${absPath}`);
+      console.error(`File not found: ${absPath}`);
       closeDb();
       process.exitCode = 1;
       return;
@@ -84,13 +84,13 @@ export async function reviewRunCommand(opts: {
     const all = getCandidateArtifacts(db, project.id);
     candidate = all.find((c) => c.id === opts.artifact || c.id.startsWith(opts.artifact!));
     if (!candidate) {
-      console.log(`Candidate artifact not found: ${opts.artifact}`);
+      console.error(`Candidate artifact not found: ${opts.artifact}`);
       closeDb();
       process.exitCode = 1;
       return;
     }
   } else {
-    console.log("Provide --file or --artifact.");
+    console.error("Provide --file or --artifact.");
     closeDb();
     process.exitCode = 1;
     return;
@@ -103,13 +103,14 @@ export async function reviewRunCommand(opts: {
 
   const health = await provider.healthCheck();
   if (!health.ok) {
-    console.log(`Ollama not available: ${health.detail}`);
+    console.error(`Ollama not available: ${health.detail}`);
     closeDb();
     process.exitCode = 1;
     return;
   }
 
   console.log(`Reviewing: ${candidate.title}`);
+  console.log(`Candidate ID: ${candidate.id}`);
   console.log(`Type: ${candidate.artifact_type}`);
   console.log(`Canon version: ${canonVersion}`);
   console.log();
@@ -130,10 +131,10 @@ export async function reviewRunCommand(opts: {
   printReviewResult(result.alignmentReview.id, db);
 
   if (result.errors.length > 0) {
-    console.log();
-    console.log(`Errors: ${result.errors.length}`);
+    process.exitCode = 1;
+    console.error(`Errors: ${result.errors.length}`);
     for (const e of result.errors) {
-      console.log(`  - ${e}`);
+      console.error(`  - ${e}`);
     }
   }
 
@@ -164,7 +165,8 @@ export async function reviewShowCommand(reviewId: string, opts: { root?: string 
   if (row) {
     printReviewResult(row.id, db);
   } else {
-    console.log(`Review not found: ${reviewId}`);
+    console.error(`Review not found: ${reviewId}`);
+    process.exitCode = 1;
   }
 
   closeDb();
@@ -213,7 +215,8 @@ export async function reviewPacketCommand(runId: string, opts: { root?: string }
   const runs = listReviewRuns(db, project.id);
   const run = runs.find((r) => r.id === runId || r.id.startsWith(runId));
   if (!run) {
-    console.log(`Review run not found: ${runId}`);
+    console.error(`Review run not found: ${runId}`);
+    process.exitCode = 1;
     closeDb();
     return;
   }

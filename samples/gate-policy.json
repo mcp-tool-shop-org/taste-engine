@@ -4,11 +4,13 @@
   "surfaces": [
     {
       "artifact_type": "readme_section",
-      "mode": "warn"
+      "mode": "warn",
+      "globs": []
     },
     {
-      "artifact_type": "changelog_entry",
-      "mode": "advisory"
+      "artifact_type": "release_note",
+      "mode": "advisory",
+      "globs": []
     }
   ],
   "skip_globs": [

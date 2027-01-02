@@ -255,7 +255,7 @@ export async function orgActionsApplyCommand(opts: {
   const result = applyAction(dir, action.id);
 
   if (!result.success) {
-    console.log(`Failed: ${result.error}`);
+    console.error(`Failed: ${result.error}`);
     process.exitCode = 1;
     return;
   }
@@ -271,7 +271,7 @@ export async function orgActionsRollbackCommand(opts: {
 }): Promise<void> {
   const result = rollbackAction(resolve(opts.dir), opts.id, opts.reason);
   if (!result.success) {
-    console.log(`Failed: ${result.error}`);
+    console.error(`Failed: ${result.error}`);
     process.exitCode = 1;
     return;
   }

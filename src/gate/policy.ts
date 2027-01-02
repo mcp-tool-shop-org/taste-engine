@@ -41,6 +41,7 @@ export function loadPolicy(tasteDir: string): GatePolicy {
 
 /** Save gate policy to .taste/ directory. */
 export function savePolicy(tasteDir: string, policy: GatePolicy): void {
+  GatePolicySchema.parse(policy);
   writeJson(join(tasteDir, POLICY_FILE), policy);
 }
 

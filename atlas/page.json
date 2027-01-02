@@ -32,35 +32,91 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 9,
       "assigned": 0,
-      "changed": 7,
+      "changed": 53,
       "moved": 0,
-      "parts": 4,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `.github/workflows/**` and no longer names `.github/workflows/ci.yml`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts when a tag matching `v*` is pushed.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "QUICKSTART.md is now read by test/cli/optional-flags.test.ts.",
+        "subjects": [
+          "QUICKSTART.md",
+          "test/cli/optional-flags.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by test/cli/optional-flags.test.ts and test/gate/cli-policy.test.ts.",
+        "subjects": [
+          "README.md",
+          "test/cli/optional-flags.test.ts",
+          "test/gate/cli-policy.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 7 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 7 files changed content.",
+        "sentence": "9 files added and 53 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0d7f414fa44c65f86049d1173e5fc0df06ac9e4a",
-      "generatedAt": "2026-11-11T22:48:49.435Z"
+      "commit": "4bef1b049cde7d88ba38c0f31f308c9e0d2ff1d8",
+      "generatedAt": "2026-12-05T19:24:10.336Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4bef1b049cde7d88ba38c0f31f308c9e0d2ff1d8",
-  "defaultBranch": "main",
-  "derived": "11 parts, mostly TypeScript (144 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 4 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
+  "commit": "925f54929076d29cff0558238ea0679046eb6f4c",
+  "defaultBranch": "fix/cli-optional-flags",
+  "derived": "11 parts, mostly TypeScript (148 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
   "doors": [
     {
       "builds": [
@@ -83,7 +139,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 47
+          "files": 51
         }
       ],
       "runs": [
@@ -122,7 +178,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 47
+          "files": 51
         }
       ],
       "runs": [
@@ -131,11 +187,12 @@
       "runsCount": 1,
       "runsMore": 0,
       "sends": [
-        "publishes to npm"
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -174,6 +231,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 13 * * 3`), Wednesday at 13:37 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "package.json",
       "id": "package.json#taste",
       "kind": "command",
@@ -184,7 +264,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 90
+          "files": 91
         }
       ],
       "runs": [
@@ -209,10 +289,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T19:24:10.336Z",
+  "generatedAt": "2027-01-02T03:10:09.878Z",
   "limits": [
     "7 reads use paths built at run time and are not named here.",
-    "15 writes and 70 reads go to a path their caller passes, not to this repository.",
+    "15 writes and 73 reads go to a path their caller passes, not to this repository.",
     "4 writes and 13 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -239,16 +319,14 @@
   "startHere": [
     ".github/workflows/ci.yml",
     "src/cli/index.ts",
-    "src/cli/commands/init.ts",
-    "src/cli/config.ts",
-    "src/core/types.ts",
+    "src/gate/gate-types.ts",
     "src/core/enums.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 47,
+  "testFiles": 51,
   "testedBy": {
-    "src": 47
+    "src": 51
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,
