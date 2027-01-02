@@ -10,6 +10,7 @@ export type PortfolioRepo = {
   surfaces_at_warn: string[];
   surfaces_at_required: string[];
   sparse_warnings: string[];
+  anti_patterns?: string[];
 };
 
 export type PortfolioMatrix = {

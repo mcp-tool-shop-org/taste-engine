@@ -13,9 +13,10 @@
     h3 { color: #8b949e; margin: 16px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
     .subtitle { color: #8b949e; margin-bottom: 20px; }
     nav { display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid #21262d; padding-bottom: 12px; }
-    nav button { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    nav button.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    nav button { background: #21262d; color: #c9d1d9; border: 1px solid #6e7681; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    nav button.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
     nav button:hover { background: #30363d; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; }
     .card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .badge { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
@@ -43,13 +44,16 @@
     td { padding: 8px; border-bottom: 1px solid #21262d; font-size: 13px; }
     .action-btn { background: #238636; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 4px; }
     .action-btn.danger { background: #da3633; }
-    .action-btn:hover { opacity: 0.9; }
+    .action-btn:hover:not(:disabled) { opacity: 0.9; }
+    .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     dialog { padding: 0; border: none; background: transparent; color: inherit; }
     dialog::backdrop { background: rgba(0,0,0,0.7); }
-    .modal { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 24px; width: 480px; }
-    .modal input, .modal textarea { width: 100%; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; padding: 8px; border-radius: 4px; margin: 8px 0; }
+    .modal { background: #161b22; border: 1px solid #6e7681; border-radius: 12px; padding: 24px; width: 480px; }
+    .modal label { display: block; font-size: 13px; color: #c9d1d9; margin-top: 8px; }
+    .modal input, .modal textarea { width: 100%; background: #0d1117; border: 1px solid #6e7681; color: #c9d1d9; padding: 8px; border-radius: 4px; margin: 8px 0; }
     .modal textarea { height: 80px; resize: vertical; }
-    .empty { color: #484f58; text-align: center; padding: 40px; }
+    .empty { color: #8b949e; text-align: center; padding: 40px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; }
   </style>
 </head>

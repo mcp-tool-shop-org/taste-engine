@@ -1,4 +1,5 @@
 import type { OllamaTagsResponse } from "./ollama-types.js";
+import { isLocalOllamaUrl } from "../../core/validate.js";
 
 /**
  * Check if Ollama is reachable and the specified model is available.
@@ -8,11 +9,19 @@ export async function checkOllamaHealth(
   model: string,
   timeoutMs: number = 5000,
 ): Promise<{ ok: boolean; detail?: string }> {
+  if (!isLocalOllamaUrl(baseUrl)) {
+    return {
+      ok: false,
+      detail: "Ollama baseUrl must use http(s) on a loopback host (localhost, 127.0.0.0/8, or ::1)",
+    };
+  }
+  const normalizedUrl = baseUrl.replace(/\/+$/, "");
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    const res = await fetch(`${baseUrl}/api/tags`, {
+    const res = await fetch(`${normalizedUrl}/api/tags`, {
+      redirect: "error",
       signal: controller.signal,
     });
     clearTimeout(timer);

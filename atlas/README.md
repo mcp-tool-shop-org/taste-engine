@@ -1,15 +1,15 @@
 # taste-engine: how it works
 
-Mapped at 2027-01-02 from commit d45fdfe by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit bbcae6c by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly TypeScript (148 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
+11 parts, mostly TypeScript (149 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
 
-## What changed since 2027-01-02 (11c27bd)
+## What changed since 2027-01-02 (d45fdfe)
 
-- README.md is now also read by test/gate/gate-engine.test.ts.
-- 3 files changed content, across 2 parts.
+- package.json is now also read by src/cli/index.ts.
+- 1 file added and 14 changed content, across 3 parts.
 
 ## What comes in
 
@@ -78,8 +78,8 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 7 reads use paths built at run time and are not named here.
-- 15 writes and 75 reads go to a path their caller passes, not to this repository.
-- 4 writes and 13 reads go to the directory the command is run in or a path their caller passes, not to this repository.
+- 11 writes and 66 reads go to a path their caller passes, not to this repository.
+- 4 writes and 15 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

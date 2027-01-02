@@ -12,6 +12,105 @@ import { loadConfig } from "../cli/config.js";
 import { loadPolicy } from "../gate/policy.js";
 import { ARTIFACT_TYPES } from "../core/enums.js";
 
+import { InvalidRepoSlugError, resolveRepoDir } from "./repo-path.js";
+
+function readSingleRepoStatus(repoDir: string): OrgRepoStatus | null {
+  const tasteDir = join(repoDir, ".taste");
+  if (!existsSync(join(tasteDir, "taste.json"))) return null;
+
+  const config = loadConfig(repoDir);
+  if (!config) return null;
+
+  const fullDbPath = join(repoDir, config.dbPath);
+  if (!existsSync(fullDbPath)) return null;
+
+  const db = new Database(fullDbPath, { readonly: true });
+  try {
+    const project = db.prepare("SELECT * FROM projects LIMIT 1").get() as any;
+    if (!project) return null;
+
+    // Statement count + confidence
+    const stmtCount = (db.prepare("SELECT COUNT(*) as c FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted'").get(project.id) as { c: number }).c;
+    let confidence: OrgRepoStatus["canon_confidence"] = "empty";
+    if (stmtCount >= 12) confidence = "strong";
+    else if (stmtCount >= 5) confidence = "moderate";
+    else if (stmtCount > 0) confidence = "sparse";
+
+    // Surface enforcement from policy
+    const policy = loadPolicy(tasteDir);
+    const surfaces: Record<string, "advisory" | "warn" | "required"> = {};
+    for (const type of ARTIFACT_TYPES) {
+      const surfacePolicy = policy.surfaces.find((s) => s.artifact_type === type);
+      surfaces[type] = (surfacePolicy?.mode ?? policy.default_mode) as any;
+    }
+
+    // Override count
+    let overrideCount = 0;
+    try {
+      overrideCount = (db.prepare("SELECT COUNT(*) as c FROM override_receipts WHERE project_id = ?").get(project.id) as { c: number }).c;
+    } catch { /* table may not exist */ }
+
+    // Last review
+    let lastReviewAt: string | null = null;
+    try {
+      const lastReview = db.prepare("SELECT created_at FROM alignment_reviews WHERE project_id = ? ORDER BY rowid DESC LIMIT 1").get(project.id) as { created_at: string } | undefined;
+      lastReviewAt = lastReview?.created_at ?? null;
+    } catch { /* ok */ }
+
+    // Risk flags
+    const risks: string[] = [];
+    if (confidence === "empty") risks.push("No canon");
+    if (confidence === "sparse") risks.push("Sparse canon");
+
+    const byType = db.prepare("SELECT statement_type, COUNT(*) as c FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted' GROUP BY statement_type").all(project.id) as { statement_type: string; c: number }[];
+    const typeMap = Object.fromEntries(byType.map((r) => [r.statement_type, r.c]));
+    if (!typeMap["voice"] && !typeMap["naming"]) risks.push("No voice/naming");
+    if (!typeMap["anti_pattern"]) risks.push("No anti-patterns");
+    if (overrideCount > 3) risks.push(`${overrideCount} overrides`);
+
+    return {
+      slug: config.projectSlug,
+      name: project.name,
+      canon_confidence: confidence,
+      canon_version: project.current_version,
+      statement_count: stmtCount,
+      gate_ready: confidence !== "empty" && confidence !== "sparse",
+      surfaces,
+      override_count: overrideCount,
+      last_review_at: lastReviewAt,
+      risk_flags: risks,
+    };
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Build status for a single repository in a portfolio without opening unrelated
+ * repository SQLite databases.
+ */
+export function buildRepoStatus(portfolioDir: string, slug: string): OrgRepoStatus | null {
+  if (!existsSync(portfolioDir)) return null;
+
+  try {
+    const directDir = resolveRepoDir(portfolioDir, slug);
+    const direct = readSingleRepoStatus(directDir);
+    if (direct && direct.slug === slug) return direct;
+  } catch (err) {
+    if (err instanceof InvalidRepoSlugError) return null;
+  }
+
+  for (const entry of readdirSync(portfolioDir)) {
+    const repoDir = join(portfolioDir, entry);
+    try {
+      const config = loadConfig(repoDir);
+      if (!config || config.projectSlug !== slug) continue;
+      return readSingleRepoStatus(repoDir);
+    } catch { /* skip broken repos */ }
+  }
+  return null;
+}
+
 /**
  * Build org-wide repo status from a portfolio directory.
  */
@@ -21,73 +120,9 @@ export function buildOrgStatus(portfolioDir: string): OrgRepoStatus[] {
 
   for (const entry of readdirSync(portfolioDir)) {
     const repoDir = join(portfolioDir, entry);
-    const tasteDir = join(repoDir, ".taste");
-    if (!existsSync(join(tasteDir, "taste.json"))) continue;
-
     try {
-      const config = loadConfig(repoDir);
-      if (!config) continue;
-
-      const dbPath = join(repoDir, config.dbPath);
-      if (!existsSync(dbPath)) continue;
-
-      const db = new Database(dbPath, { readonly: true });
-      const project = db.prepare("SELECT * FROM projects LIMIT 1").get() as any;
-      if (!project) { db.close(); continue; }
-
-      // Statement count + confidence
-      const stmtCount = (db.prepare("SELECT COUNT(*) as c FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted'").get(project.id) as { c: number }).c;
-      let confidence: OrgRepoStatus["canon_confidence"] = "empty";
-      if (stmtCount >= 12) confidence = "strong";
-      else if (stmtCount >= 5) confidence = "moderate";
-      else if (stmtCount > 0) confidence = "sparse";
-
-      // Surface enforcement from policy
-      const policy = loadPolicy(tasteDir);
-      const surfaces: Record<string, "advisory" | "warn" | "required"> = {};
-      for (const type of ARTIFACT_TYPES) {
-        const surfacePolicy = policy.surfaces.find((s) => s.artifact_type === type);
-        surfaces[type] = (surfacePolicy?.mode ?? policy.default_mode) as any;
-      }
-
-      // Override count
-      let overrideCount = 0;
-      try {
-        overrideCount = (db.prepare("SELECT COUNT(*) as c FROM override_receipts WHERE project_id = ?").get(project.id) as { c: number }).c;
-      } catch { /* table may not exist */ }
-
-      // Last review
-      let lastReviewAt: string | null = null;
-      try {
-        const lastReview = db.prepare("SELECT created_at FROM alignment_reviews WHERE project_id = ? ORDER BY rowid DESC LIMIT 1").get(project.id) as { created_at: string } | undefined;
-        lastReviewAt = lastReview?.created_at ?? null;
-      } catch { /* ok */ }
-
-      // Risk flags
-      const risks: string[] = [];
-      if (confidence === "empty") risks.push("No canon");
-      if (confidence === "sparse") risks.push("Sparse canon");
-
-      const byType = db.prepare("SELECT statement_type, COUNT(*) as c FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted' GROUP BY statement_type").all(project.id) as { statement_type: string; c: number }[];
-      const typeMap = Object.fromEntries(byType.map((r) => [r.statement_type, r.c]));
-      if (!typeMap["voice"] && !typeMap["naming"]) risks.push("No voice/naming");
-      if (!typeMap["anti_pattern"]) risks.push("No anti-patterns");
-      if (overrideCount > 3) risks.push(`${overrideCount} overrides`);
-
-      statuses.push({
-        slug: config.projectSlug,
-        name: project.name,
-        canon_confidence: confidence,
-        canon_version: project.current_version,
-        statement_count: stmtCount,
-        gate_ready: confidence !== "empty" && confidence !== "sparse",
-        surfaces,
-        override_count: overrideCount,
-        last_review_at: lastReviewAt,
-        risk_flags: risks,
-      });
-
-      db.close();
+      const status = readSingleRepoStatus(repoDir);
+      if (status) statuses.push(status);
     } catch { /* skip broken repos */ }
   }
 
