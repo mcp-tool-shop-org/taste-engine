@@ -32,7 +32,7 @@ const MIGRATIONS_DIR = join(__dirname, "..", "..", "..", "migrations");
 
 function setup(root: string) {
   if (!isInitialized(root)) {
-    console.log("Not initialized. Run: taste init <slug>");
+    console.error("Not initialized. Run: taste init <slug>");
     process.exitCode = 1;
     return null;
   }
@@ -41,7 +41,7 @@ function setup(root: string) {
   migrate(db, MIGRATIONS_DIR);
   const project = getProject(db, config.projectSlug);
   if (!project) {
-    console.log(`Project "${config.projectSlug}" not found.`);
+    console.error(`Project "${config.projectSlug}" not found.`);
     closeDb();
     process.exitCode = 1;
     return null;
@@ -99,12 +99,13 @@ export async function curateInspectCommand(candidateId: string, opts: { root?: s
   const { db, project } = ctx;
 
   const run = getLatestExtractionRun(db, project.id);
-  if (!run) { console.log("No extraction runs."); closeDb(); return; }
+  if (!run) { console.error("No extraction runs."); process.exitCode = 1; closeDb(); return; }
 
   const all = getCandidates(db, run.id);
   const candidate = all.find((c) => c.id === candidateId || c.id.startsWith(candidateId));
   if (!candidate) {
-    console.log(`Candidate not found: ${candidateId}`);
+    console.error(`Candidate not found: ${candidateId}`);
+    process.exitCode = 1;
     closeDb();
     return;
   }
@@ -296,7 +297,8 @@ export async function curateMergeCommand(candidateId: string, opts: {
   const statements = getStatements(db, project.id, { lifecycle: "accepted" });
   const target = statements.find((s) => s.id === opts.into || s.id.startsWith(opts.into));
   if (!target) {
-    console.log(`Target statement not found: ${opts.into}`);
+    console.error(`Target statement not found: ${opts.into}`);
+    process.exitCode = 1;
     closeDb();
     return;
   }
@@ -362,12 +364,13 @@ export async function curateResolveContradictionCommand(findingId: string, opts:
   const { db, project } = ctx;
 
   const run = getLatestExtractionRun(db, project.id);
-  if (!run) { console.log("No extraction runs."); closeDb(); return; }
+  if (!run) { console.error("No extraction runs."); process.exitCode = 1; closeDb(); return; }
 
   const all = getContradictions(db, run.id);
   const finding = all.find((c) => c.id === findingId || c.id.startsWith(findingId));
   if (!finding) {
-    console.log(`Contradiction not found: ${findingId}`);
+    console.error(`Contradiction not found: ${findingId}`);
+    process.exitCode = 1;
     closeDb();
     return;
   }
@@ -534,7 +537,8 @@ function findCandidate(
   ).get(projectId, candidateId, `${candidateId}%`) as any;
 
   if (!row) {
-    console.log(`Candidate not found: ${candidateId}`);
+    console.error(`Candidate not found: ${candidateId}`);
+    process.exitCode = 1;
     return null;
   }
 

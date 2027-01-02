@@ -53,7 +53,7 @@ taste curate accept <id>                # accept as-is
 taste curate edit <id> --text "..."     # accept with modifications
 taste curate reject <id> --reason "..." # reject with reason
 taste curate defer <id>                 # come back later
-taste curate merge <id1> <id2>          # merge duplicates
+taste curate merge <candidate-id> --into <statement-id>          # merge duplicates
 ```
 
 ### Handle contradictions
@@ -66,7 +66,7 @@ taste curate resolve-contradiction <id> --action resolve --note "Keeping the str
 ### Freeze when done
 
 ```bash
-taste curate freeze --tag v1 --notes "Initial canon"
+taste canon freeze --label canon-v1 --notes "Initial canon"
 ```
 
 **Important:** Reviews always run against frozen canon. No freeze = no reviews.
@@ -79,14 +79,14 @@ taste curate freeze --tag v1 --notes "Initial canon"
 
 ```bash
 taste org queue --dir ./portfolio
-taste org actions preview --dir ./portfolio --repo my-repo --surface readme --to warn
+taste org actions preview --dir ./portfolio --repo my-repo --surface readme_section --to warn
 ```
 
 ### Apply the promotion
 
 ```bash
 taste org actions apply --dir ./portfolio --repo my-repo \
-  --surface readme --to warn --reason "Strong canon, consistent reviews"
+  --surface readme_section --to warn --reason "Strong canon, consistent reviews"
 ```
 
 ### Verify

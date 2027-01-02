@@ -22,7 +22,7 @@ export async function reviseRunCommand(opts: {
   const root = resolve(opts.root ?? process.cwd());
 
   if (!isInitialized(root)) {
-    console.log("Not initialized.");
+    console.error("Not initialized.");
     process.exitCode = 1;
     return;
   }
@@ -31,23 +31,23 @@ export async function reviseRunCommand(opts: {
   const db = openDb(join(root, config.dbPath));
   migrate(db, MIGRATIONS_DIR);
   const project = getProject(db, config.projectSlug);
-  if (!project) { console.log("Project not found."); closeDb(); process.exitCode = 1; return; }
+  if (!project) { console.error("Project not found."); closeDb(); process.exitCode = 1; return; }
 
   const canonVersion = opts.canonVersion ?? project.current_version;
-  if (!canonVersion) { console.log("No canon version. Run 'taste canon freeze' first."); closeDb(); process.exitCode = 1; return; }
+  if (!canonVersion) { console.error("No canon version. Run 'taste canon freeze' first."); closeDb(); process.exitCode = 1; return; }
 
   // Find the candidate artifact
   const allCandidates = getCandidateArtifacts(db, project.id);
   const candidate = allCandidates.find((c) => c.id === opts.artifact || c.id.startsWith(opts.artifact));
-  if (!candidate) { console.log(`Candidate not found: ${opts.artifact}`); closeDb(); process.exitCode = 1; return; }
+  if (!candidate) { console.error(`Candidate not found: ${opts.artifact}`); closeDb(); process.exitCode = 1; return; }
 
   // Find the review
   const review = getAlignmentReview(db, candidate.id);
-  if (!review) { console.log(`No review found for artifact ${candidate.id}. Run 'taste review run' first.`); closeDb(); process.exitCode = 1; return; }
+  if (!review) { console.error(`No review found for artifact ${candidate.id}. Run 'taste review run' first.`); closeDb(); process.exitCode = 1; return; }
 
   const provider = new OllamaProvider({ baseUrl: config.provider.baseUrl, model: config.provider.model });
   const health = await provider.healthCheck();
-  if (!health.ok) { console.log(`Ollama not available: ${health.detail}`); closeDb(); process.exitCode = 1; return; }
+  if (!health.ok) { console.error(`Ollama not available: ${health.detail}`); closeDb(); process.exitCode = 1; return; }
 
   console.log(`Revising: ${candidate.title}`);
   console.log(`Source verdict: ${review.verdict}`);
@@ -63,8 +63,8 @@ export async function reviseRunCommand(opts: {
   });
 
   if (result.errors.length > 0) {
-    console.log();
-    for (const e of result.errors) console.log(`  ERROR: ${e}`);
+    process.exitCode = 1;
+    for (const e of result.errors) console.error(`  ERROR: ${e}`);
   }
 
   if (result.options.length === 0) {

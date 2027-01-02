@@ -34,7 +34,7 @@ Requiere [Node.js](https://nodejs.org/) >= 20 y [Ollama](https://ollama.ai/) ins
 
 ```bash
 # Initialize a project
-taste init my-project --root ./my-project
+taste init my-project
 
 # Check environment health
 taste doctor
@@ -50,10 +50,10 @@ taste curate queue
 taste curate accept <id>
 
 # Freeze canon version
-taste curate freeze --tag v1
+taste canon freeze --label canon-v1
 
 # Review an artifact against curated canon
-taste review run path/to/artifact.md
+taste review run --file path/to/artifact.md --type feature_brief --purpose "Explain the feature"
 
 # Run the workflow gate on changed files
 taste gate run
@@ -93,7 +93,7 @@ taste gate run
 | `taste ingest` | Importar componentes fuente |
 | `taste canon` | Estado y gestión de la referencia |
 | `taste extract` | Ejecutar extracción, ver candidatos/contradicciones/ejemplos |
-| `taste curate` | Cola, aceptar, rechazar, editar, fusionar, congelar |
+| `taste curate` | Cola, aceptar, rechazar, editar, fusionar |
 | `taste review` | Ejecutar revisiones, listar resultados, ver paquetes |
 | `taste calibrate` | Comentarios, resumen, declaraciones, hallazgos |
 | `taste revise` | Parche de revisión con re-evaluación |

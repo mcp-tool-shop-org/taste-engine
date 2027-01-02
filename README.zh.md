@@ -34,7 +34,7 @@ npm install -g @mcptoolshop/taste-engine
 
 ```bash
 # Initialize a project
-taste init my-project --root ./my-project
+taste init my-project
 
 # Check environment health
 taste doctor
@@ -50,10 +50,10 @@ taste curate queue
 taste curate accept <id>
 
 # Freeze canon version
-taste curate freeze --tag v1
+taste canon freeze --label canon-v1
 
 # Review an artifact against curated canon
-taste review run path/to/artifact.md
+taste review run --file path/to/artifact.md --type feature_brief --purpose "Explain the feature"
 
 # Run the workflow gate on changed files
 taste gate run
@@ -93,7 +93,7 @@ taste gate run
 | `taste ingest` | 导入源代码 |
 | `taste canon` | 核心内容状态和管理 |
 | `taste extract` | 运行提取，查看候选内容/矛盾/示例 |
-| `taste curate` | 队列、接受、拒绝、编辑、合并、冻结 |
+| `taste curate` | 队列、接受、拒绝、编辑、合并 |
 | `taste review` | 运行审查、列出结果、查看报告 |
 | `taste calibrate` | 反馈、摘要、声明、发现 |
 | `taste revise` | 补丁修订，并重新审查 |

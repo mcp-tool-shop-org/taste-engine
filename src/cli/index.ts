@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
-import { Command } from "commander";
+import { Command, Option } from "commander";
+import { ARTIFACT_TYPES } from "../core/enums.js";
+import { ENFORCEMENT_MODES } from "../gate/gate-types.js";
 import { initCommand } from "./commands/init.js";
 import { doctorCommand } from "./commands/doctor.js";
 import { canonStatusCommand } from "./commands/canon.js";
@@ -54,12 +56,12 @@ const program = new Command();
 // Default portfolio dir from env
 const defaultPortfolioDir = process.env.TASTE_PORTFOLIO_DIR;
 
-function requireDir(opts: { dir?: string }): string | null {
-  if (opts.dir) return opts.dir;
-  console.error("Error: --dir required (or set TASTE_PORTFOLIO_DIR)");
-  process.exitCode = 1;
-  return null;
-}
+// Validate at dispatch so nested commands and environment defaults use the same rule.
+program.hook("preAction", (_, command) => {
+  if (command.options.some(option => option.long === "--dir") && !command.opts().dir?.trim()) {
+    command.error("Error: --dir required (or set TASTE_PORTFOLIO_DIR)");
+  }
+});
 
 program
   .name("taste")
@@ -285,11 +287,11 @@ review
   .option("-r, --root <path>", "Project root directory (defaults to cwd)")
   .option("--file <path>", "Path to candidate artifact file")
   .option("--artifact <id>", "Existing candidate artifact ID")
-  .requiredOption("--type <type>", "Artifact type (readme_section, package_blurb, feature_brief, cli_help, release_note, naming_proposal)")
+  .addOption(new Option("--type <type>", "Artifact type").choices(ARTIFACT_TYPES).makeOptionMandatory())
   .requiredOption("--purpose <text>", "Intended purpose of the artifact")
   .option("--canon-version <version>", "Canon version to review against (default: current)")
   .action(async (opts: { root?: string; file?: string; artifact?: string; type: string; purpose: string; canonVersion?: string }) => {
-    await reviewRunCommand({ ...opts, canonVersion: opts.canonVersion ?? "" });
+    await reviewRunCommand(opts);
   });
 
 review
@@ -471,10 +473,9 @@ calibrate
 program
   .command("status")
   .description("One-line portfolio status: repos, alerts, queue, action items")
-  .option("--dir <path>", "Portfolio directory", defaultPortfolioDir)
-  .action(async (opts: { dir?: string }) => {
-    if (!opts.dir) { console.error("Error: --dir required (or set TASTE_PORTFOLIO_DIR)"); process.exitCode = 1; return; }
-    await statusCommand({ dir: opts.dir });
+  .option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir)
+  .action(async (opts: { dir: string }) => {
+    await statusCommand(opts);
   });
 
 // Onboard commands
@@ -541,8 +542,18 @@ org.command("stale").description("Show stale rollout and sparse canon repos").op
 // Org actions sub-commands
 const orgActions = org.command("actions").description("Rollout action management");
 orgActions.command("queue").description("Show actionable promotion/demotion queue").option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir).action(async (opts: { dir: string }) => { await orgActionsQueueCommand(opts); });
-orgActions.command("preview").description("Preview a policy change before applying").option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir).requiredOption("--repo <slug>", "Repo slug").requiredOption("--surface <type>", "Artifact type").requiredOption("--to <mode>", "Target enforcement mode").action(async (opts: any) => { await orgActionsPreviewCommand(opts); });
-orgActions.command("apply").description("Apply a policy change with receipt").option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir).requiredOption("--repo <slug>", "Repo slug").requiredOption("--surface <type>", "Artifact type").requiredOption("--to <mode>", "Target mode").requiredOption("--reason <text>", "Reason for change").action(async (opts: any) => { await orgActionsApplyCommand(opts); });
+function policyAction(name: string, description: string) {
+  return orgActions.command(name).description(description)
+    .option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir)
+    .requiredOption("--repo <slug>", "Repo slug")
+    .addOption(new Option("--surface <type>", "Artifact type").choices(ARTIFACT_TYPES).makeOptionMandatory())
+    .addOption(new Option("--to <mode>", "Target enforcement mode").choices(ENFORCEMENT_MODES).makeOptionMandatory());
+}
+policyAction("preview", "Preview a policy change before applying")
+  .action(orgActionsPreviewCommand);
+policyAction("apply", "Apply a policy change with receipt")
+  .requiredOption("--reason <text>", "Reason for change")
+  .action(orgActionsApplyCommand);
 orgActions.command("rollback").description("Rollback an applied action").option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir).requiredOption("--id <id>", "Action ID (prefix match)").requiredOption("--reason <text>", "Rollback reason").action(async (opts: any) => { await orgActionsRollbackCommand(opts); });
 orgActions.command("history").description("Show action history with receipts").option("--dir <path>", "Portfolio directory (or TASTE_PORTFOLIO_DIR)", defaultPortfolioDir).action(async (opts: { dir: string }) => { await orgActionsHistoryCommand(opts); });
 
