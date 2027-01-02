@@ -159,53 +159,112 @@ export function computeProjectMetrics(db: Database.Database, projectId: string):
 
 // ── Statement Utility ──────────────────────────────────────────
 
+const UUID = /[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}/;
+const REFERENCE_ROWS = `
+  SELECT evidence_statement_ids AS ids, 'cited_count' AS metric FROM dimension_evaluations
+  UNION ALL
+  SELECT noisy_statement_ids, 'noise_count' FROM packet_feedback`;
+
+type ReferenceMetric = "cited_count" | "noise_count";
+
+function countReferences(db: Database.Database, utilities: Map<string, StatementUtility>, foldCase: boolean) {
+  // The old LIKE '%id%' counted rows, including substrings in non-JSON text.
+  // Index generated IDs once. Multiple accepted IDs can differ only in case.
+  const byUuid = new Map<string, StatementUtility[]>();
+  const legacy: string[] = [];
+  const key = (id: string) => foldCase ? id.toLowerCase() : id;
+  for (const [id, utility] of utilities) {
+    if (id.length !== 36 || !UUID.test(id)) {
+      legacy.push(id);
+      continue;
+    }
+    const bucket = byUuid.get(key(id)) ?? [];
+    bucket.push(utility);
+    byUuid.set(key(id), bucket);
+  }
+
+  if (byUuid.size) {
+    // Lookahead also finds overlapping substrings. LIKE stops at the first NUL.
+    const pattern = new RegExp(`(?=(${UUID.source}))`, "g");
+    const rows = db.prepare<[], { ids: string; metric: ReferenceMetric }>(REFERENCE_ROWS);
+    for (const { ids, metric } of rows.iterate()) {
+      const seen = new Set<string>();
+      for (const match of ids.split("\0", 1)[0].matchAll(pattern)) {
+        const uuid = key(match[1]);
+        if (seen.has(uuid)) continue;
+        seen.add(uuid);
+        for (const utility of byUuid.get(uuid) ?? []) utility[metric]++;
+      }
+    }
+  }
+
+  // Preserve SQLite's wildcard and character semantics for imported IDs.
+  // Keep history on the outside of the join, independent of the number of IDs.
+  if (legacy.length) {
+    const counts = db.prepare<[string], { id: string; metric: ReferenceMetric; n: number }>(`
+      WITH legacy AS MATERIALIZED (SELECT value FROM json_each(?))
+      SELECT legacy.value AS id, metric, COUNT(*) AS n
+      FROM (${REFERENCE_ROWS}) AS history CROSS JOIN legacy
+      WHERE history.ids LIKE '%' || legacy.value || '%'
+      GROUP BY legacy.value, metric`);
+    for (const { id, metric, n } of counts.iterate(JSON.stringify(legacy))) {
+      utilities.get(id)![metric] = n;
+    }
+  }
+}
+
 export function computeStatementUtility(db: Database.Database, projectId: string): StatementUtility[] {
-  // Get all accepted statements
-  const statements = db.prepare(
-    "SELECT id, text, statement_type FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted'",
-  ).all(projectId) as { id: string; text: string; statement_type: string }[];
+  const statements = db.prepare(`
+    SELECT id, text, statement_type, 'a' LIKE 'A' AS fold_case
+    FROM canon_statements WHERE project_id = ? AND lifecycle = 'accepted'`,
+  ).all(projectId) as { id: string; text: string; statement_type: string; fold_case: number }[];
+  if (!statements.length) return [];
 
-  const results: StatementUtility[] = [];
-
+  const utilities = new Map<string, StatementUtility>();
   for (const stmt of statements) {
-    // How many times selected in packets
-    const selectedCount = (db.prepare(
-      "SELECT COUNT(*) as c FROM canon_packet_items WHERE source_kind = 'statement' AND source_id = ?",
-    ).get(stmt.id) as { c: number }).c;
-
-    // How many times cited in dimension evaluations (evidence_statement_ids contains the ID)
-    const citedCount = (db.prepare(
-      "SELECT COUNT(*) as c FROM dimension_evaluations WHERE evidence_statement_ids LIKE ?",
-    ).get(`%${stmt.id}%`) as { c: number }).c;
-
-    // How many times flagged as noisy
-    const noiseCount = (db.prepare(
-      "SELECT COUNT(*) as c FROM packet_feedback WHERE noisy_statement_ids LIKE ?",
-    ).get(`%${stmt.id}%`) as { c: number }).c;
-
-    // False rigidity association: reviews where this statement was in packet AND feedback flagged rigidity
-    const rigidityAssoc = (db.prepare(
-      `SELECT COUNT(DISTINCT rf.id) as c FROM review_feedback rf
-       JOIN canon_packet_items cpi ON cpi.review_run_id = rf.review_run_id
-       WHERE cpi.source_id = ? AND cpi.source_kind = 'statement' AND rf.false_rigidity = 1`,
-    ).get(stmt.id) as { c: number }).c;
-
-    const citationRate = selectedCount > 0 ? citedCount / selectedCount : 0;
-    const noiseRate = selectedCount > 0 ? noiseCount / selectedCount : 0;
-
-    results.push({
+    utilities.set(stmt.id, {
       statement_id: stmt.id,
       statement_text: stmt.text,
       statement_type: stmt.statement_type,
-      selected_count: selectedCount,
-      cited_count: citedCount,
-      citation_rate: citationRate,
-      noise_count: noiseCount,
-      noise_rate: noiseRate,
-      false_rigidity_association: rigidityAssoc,
+      selected_count: 0,
+      cited_count: 0,
+      citation_rate: 0,
+      noise_count: 0,
+      noise_rate: 0,
+      false_rigidity_association: 0,
     });
   }
 
+  // Collapse repeats before joining. Each feedback ID belongs to a single run,
+  // so its contribution is independent of how often a statement was selected.
+  const packets = db.prepare<[], { source_id: string; selected: number; rigidity: number }>(`
+    WITH selections AS (
+      SELECT source_id, review_run_id, COUNT(*) AS n
+      FROM canon_packet_items WHERE source_kind = 'statement'
+      GROUP BY source_id, review_run_id
+    ), flagged AS (
+      SELECT review_run_id, COUNT(id) AS n
+      FROM review_feedback WHERE false_rigidity = 1
+      GROUP BY review_run_id
+    )
+    SELECT source_id, SUM(s.n) AS selected, COALESCE(SUM(f.n), 0) AS rigidity
+    FROM selections s LEFT JOIN flagged f USING (review_run_id)
+    GROUP BY source_id`);
+  for (const row of packets.iterate()) {
+    const utility = utilities.get(row.source_id);
+    if (!utility) continue;
+    utility.selected_count = row.selected;
+    utility.false_rigidity_association = row.rigidity;
+  }
+
+  countReferences(db, utilities, Boolean(statements[0].fold_case));
+  const results = [...utilities.values()];
+  for (const u of results) {
+    if (u.selected_count > 0) {
+      u.citation_rate = u.cited_count / u.selected_count;
+      u.noise_rate = u.noise_count / u.selected_count;
+    }
+  }
   return results.sort((a, b) => b.selected_count - a.selected_count);
 }
 

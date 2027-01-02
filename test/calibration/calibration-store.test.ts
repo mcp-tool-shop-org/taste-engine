@@ -47,9 +47,11 @@ function setupReview(db: Database.Database, projectId: string, artifactType: str
 describe("calibration store", () => {
   let db: Database.Database;
   let projectId: string;
+  let queries: string[];
 
   beforeEach(() => {
-    db = new Database(":memory:");
+    queries = [];
+    db = new Database(":memory:", { verbose: sql => queries.push(String(sql)) });
     db.pragma("foreign_keys = ON");
     migrate(db, MIGRATIONS_DIR);
     projectId = setupProject(db).id;
@@ -205,6 +207,87 @@ describe("calibration store", () => {
   });
 
   describe("statement utility", () => {
+    function statement(id: string, project = projectId, lifecycle = "accepted") {
+      db.prepare(`INSERT INTO canon_statements
+        (id, project_id, text, statement_type, lifecycle, created_at, updated_at)
+        VALUES (?, ?, ?, 'thesis', ?, '2026', '2026')`).run(id, project, id, lifecycle);
+    }
+
+    // Original per-statement SQL is the reference for both public rates and counts.
+    function reference() {
+      const rows = db.prepare(`SELECT id FROM canon_statements
+        WHERE project_id = ? AND lifecycle = 'accepted'`).pluck().all(projectId) as string[];
+      const count = (sql: string, arg: string) => db.prepare(sql).pluck().get(arg) as number;
+      return rows.map(id => {
+        const selected = count("SELECT COUNT(*) FROM canon_packet_items WHERE source_kind = 'statement' AND source_id = ?", id);
+        const cited = count("SELECT COUNT(*) FROM dimension_evaluations WHERE evidence_statement_ids LIKE ?", `%${id}%`);
+        const noise = count("SELECT COUNT(*) FROM packet_feedback WHERE noisy_statement_ids LIKE ?", `%${id}%`);
+        const rigidity = count(`SELECT COUNT(DISTINCT f.id) FROM review_feedback f
+          JOIN canon_packet_items p ON p.review_run_id = f.review_run_id
+          WHERE p.source_id = ? AND p.source_kind = 'statement' AND f.false_rigidity = 1`, id);
+        return {
+          statement_id: id, statement_text: id, statement_type: "thesis",
+          selected_count: selected, cited_count: cited, noise_count: noise,
+          citation_rate: selected ? cited / selected : 0, noise_rate: selected ? noise / selected : 0,
+          false_rigidity_association: rigidity,
+        };
+      }).sort((a, b) => b.selected_count - a.selected_count);
+    }
+
+    it.each(["ON", "OFF"])("matches legacy SQL with case_sensitive_like=%s", setting => {
+      db.pragma(`case_sensitive_like = ${setting}`);
+      const a = "aaaaaaaa-aaaa-4aaa-baaa-aaaaaaaaaaaa";
+      const b = "bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb";
+      const other = createProject(db, "elsewhere", "Other", "Other");
+      createCanonVersion(db, other.id, "v1");
+      for (const id of [a, a.toUpperCase(), b, "ab", "ab_", "X%z", "unused"]) statement(id);
+      statement("retired", projectId, "retired");
+      statement("outside", other.id);
+      const { run, review } = setupReview(db, other.id);
+      insertPacketItems(db, run.id, [a, a, b, "outside"].map((id, i) => ({
+        source_kind: "statement", source_id: id, reason_selected: "hard_thesis", rank: i + 1,
+      })));
+      insertPacketItems(db, run.id, [{ source_kind: "tension", source_id: b, reason_selected: "hard_thesis", rank: 5 }]);
+      for (const id of ["first", "second", "unflagged"]) {
+        db.prepare(`INSERT INTO review_feedback
+          (id, project_id, review_id, review_run_id, overall, verdict_agreement, false_rigidity, created_at)
+          VALUES (?, ?, ?, ?, 'correct', 'agree', ?, '2026')`).run(id, other.id, review.id, run.id, Number(id !== "unflagged"));
+      }
+      for (const [i, text] of [JSON.stringify([a, a, b]), `prefix${a.toUpperCase()}suffix AB1 X..z`,
+        `malformed: ${b} ${b} ab`, "[]", `before\0${a}`].entries()) {
+        db.prepare(`INSERT INTO dimension_evaluations
+          (id, review_run_id, dimension, rating, judgment, confidence, evidence_statement_ids)
+          VALUES (?, ?, 'voice_naming_fit', 'strong', 'ok', 1, ?)`).run(String(i), run.id, text);
+        if (i !== 2) db.prepare(`INSERT INTO packet_feedback (id, review_feedback_id, noisy_statement_ids)
+          VALUES (?, 'first', ?)`).run(String(i), text);
+      }
+      const expected = reference();
+      queries.length = 0;
+      const actual = computeStatementUtility(db, projectId);
+      expect(actual).toEqual(expected);
+      expect(actual[0]).toMatchObject({ selected_count: 2, false_rigidity_association: 2 });
+      expect(queries.length).toBeLessThanOrEqual(4);
+    });
+
+    it("keeps query count flat as accepted UUIDs and review history grow", () => {
+      expect(computeStatementUtility(db, projectId)).toEqual([]);
+      const { run } = setupReview(db, projectId);
+      for (let i = 1; i <= 128; i++) {
+        const id = `01234567-89ab-4cde-8fab-${String(i).padStart(12, "0")}`;
+        statement(id);
+        insertDimensionEval(db, {
+          review_run_id: run.id, dimension: "thesis_preservation", rating: "strong",
+          judgment: "ok", confidence: 1, evidence_statement_ids: [id, id], notes: [],
+        });
+        if (i !== 1 && i !== 128) continue;
+        queries.length = 0;
+        const utilities = computeStatementUtility(db, projectId);
+        expect(queries).toHaveLength(3);
+        expect(utilities).toHaveLength(i);
+        expect(utilities.every(u => u.cited_count === 1 && u.citation_rate === 0)).toBe(true);
+      }
+    });
+
     it("tracks selected and cited counts", () => {
       // Insert a canon statement
       const stmt = insertStatement(db, {

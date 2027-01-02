@@ -1,22 +1,14 @@
 # taste-engine: how it works
 
-Mapped at 2027-01-02 from commit 925f549 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 11c27bd by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly TypeScript (148 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.
 
-## What changed since 2026-12-05 (4bef1b0)
+## What changed since 2027-01-02 (925f549)
 
-- CI's push trigger now also names `.github/workflows/**` and no longer names `.github/workflows/ci.yml`.
-- Release now also starts when a tag matching `v*` is pushed.
-- Release no longer starts when a release is published.
-- And 1 more change to a door.
-- CHANGELOG.md is now read by .github/workflows/release.yml.
-- QUICKSTART.md is now read by test/cli/optional-flags.test.ts.
-- README.md is now also read by test/cli/optional-flags.test.ts and test/gate/cli-policy.test.ts.
-- And 7 more new writers and readers of places.
-- 9 files added and 53 changed content, across 7 parts.
+Nothing structural changed since 2027-01-02; 2 files changed content.
 
 ## What comes in
 
@@ -85,7 +77,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 7 reads use paths built at run time and are not named here.
-- 15 writes and 73 reads go to a path their caller passes, not to this repository.
+- 15 writes and 75 reads go to a path their caller passes, not to this repository.
 - 4 writes and 13 reads go to the directory the command is run in or a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
