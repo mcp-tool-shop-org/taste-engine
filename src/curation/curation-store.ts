@@ -6,8 +6,9 @@ import type {
   CanonVersionSnapshot,
 } from "./curation-types.js";
 import type { CanonStatement } from "../core/types.js";
+import type { CanonStatementRow } from "../db/schema.js";
 import type { ExtractedStatementCandidate } from "../extraction/extraction-types.js";
-import type { StatementType, HardnessLevel, Scope, ArtifactType } from "../core/enums.js";
+import type { StatementType, LifecycleState, HardnessLevel, Scope, ArtifactType } from "../core/enums.js";
 import { insertStatement, getStatements } from "../canon/canon-store.js";
 import { getCandidates, updateCandidateStatus } from "../extraction/extraction-store.js";
 import { createCanonVersion, freezeCanonVersion } from "../canon/canon-version.js";
@@ -160,21 +161,74 @@ export function createAcceptedTension(
   return { ...tension, id, created_at: ts };
 }
 
+function mapTensionRow(r: any): AcceptedTension {
+  return {
+    ...r,
+    related_statement_ids: JSON.parse(r.related_statement_ids),
+    evidence_refs: JSON.parse(r.evidence_refs),
+  };
+}
+
+function mapStatementRow(row: CanonStatementRow): CanonStatement {
+  return {
+    ...row,
+    statement_type: row.statement_type as StatementType,
+    lifecycle: row.lifecycle as LifecycleState,
+    hardness: row.hardness as HardnessLevel,
+    scope: JSON.parse(row.scope),
+    artifact_types: JSON.parse(row.artifact_types),
+    tags: JSON.parse(row.tags),
+  };
+}
+
+export function getSnapshotStatements(
+  db: Database.Database,
+  projectId: string,
+  canonVersion: string,
+): CanonStatement[] | null {
+  const snap = db.prepare(
+    `SELECT id FROM canon_version_snapshots WHERE project_id = ? AND label = ?`,
+  ).get(projectId, canonVersion) as { id: string } | undefined;
+  if (!snap) return null;
+
+  const rows = db.prepare(
+    `SELECT cs.*
+     FROM canon_snapshot_statements css
+     JOIN canon_statements cs ON cs.id = css.statement_id
+     WHERE css.snapshot_id = ?
+     ORDER BY cs.created_at ASC`,
+  ).all(snap.id) as CanonStatementRow[];
+
+  return rows.map(mapStatementRow);
+}
+
 export function getAcceptedTensions(
   db: Database.Database,
   projectId: string,
   canonVersion?: string,
 ): AcceptedTension[] {
+  if (canonVersion) {
+    const snap = db.prepare(
+      `SELECT id FROM canon_version_snapshots WHERE project_id = ? AND label = ?`,
+    ).get(projectId, canonVersion) as { id: string } | undefined;
+    if (snap) {
+      const rows = db.prepare(
+        `SELECT at.*
+         FROM canon_snapshot_tensions cst
+         JOIN accepted_tensions at ON at.id = cst.tension_id
+         WHERE cst.snapshot_id = ?
+         ORDER BY at.severity DESC, at.created_at ASC`,
+      ).all(snap.id) as any[];
+      return rows.map(mapTensionRow);
+    }
+  }
+
   let sql = "SELECT * FROM accepted_tensions WHERE project_id = ?";
   const params: unknown[] = [projectId];
   if (canonVersion) { sql += " AND canon_version = ?"; params.push(canonVersion); }
   sql += " ORDER BY severity DESC, created_at ASC";
   const rows = db.prepare(sql).all(...params) as any[];
-  return rows.map((r) => ({
-    ...r,
-    related_statement_ids: JSON.parse(r.related_statement_ids),
-    evidence_refs: JSON.parse(r.evidence_refs),
-  }));
+  return rows.map(mapTensionRow);
 }
 
 // ── Canon Freeze ───────────────────────────────────────────────
@@ -233,14 +287,14 @@ export function freezeCanon(
 function freezeSnapshot(db: Database.Database, projectId: string, label: string, notes?: string): FreezeResult {
   const warnings: string[] = [];
 
-  // Get accepted statements
-  const statements = getStatements(db, projectId, { lifecycle: "accepted" });
-
-  // Stamp canon_version on all accepted statements
+  // Stamp canon_version on newly accepted statements that do not yet have a version label
   const ts = now();
   db.prepare(
     `UPDATE canon_statements SET canon_version = ?, updated_at = ? WHERE project_id = ? AND lifecycle = 'accepted' AND canon_version IS NULL`,
   ).run(label, ts, projectId);
+
+  // Get all active accepted statements (preserves prior frozen rules + newly stamped ones)
+  const statements = getStatements(db, projectId, { lifecycle: "accepted" });
 
   // Create version
   createCanonVersion(db, projectId, label);
@@ -252,10 +306,21 @@ function freezeSnapshot(db: Database.Database, projectId: string, label: string,
     countsByType[s.statement_type] = (countsByType[s.statement_type] ?? 0) + 1;
   }
 
-  // Get tensions
+  // Stamp pending tensions and collect all tensions belonging to frozen canon versions
   db.prepare("UPDATE accepted_tensions SET canon_version = ? WHERE project_id = ? AND canon_version = 'pending'")
     .run(label, projectId);
-  const tensions = getAcceptedTensions(db, projectId, label);
+  const tensionRows = db.prepare(
+    `SELECT * FROM accepted_tensions
+     WHERE project_id = ?
+       AND (
+         canon_version = ?
+         OR canon_version IN (
+           SELECT version_label FROM canon_versions WHERE project_id = ? AND frozen_at IS NOT NULL
+         )
+       )
+     ORDER BY severity DESC, created_at ASC`,
+  ).all(projectId, label, projectId) as any[];
+  const tensions = tensionRows.map(mapTensionRow);
 
   // Get exemplars (from latest run)
   const exemplarCount = (db.prepare(
@@ -288,6 +353,21 @@ function freezeSnapshot(db: Database.Database, projectId: string, label: string,
   ).run(snapshotId, projectId, label, notes ?? null, JSON.stringify(runIds),
     statements.length, JSON.stringify(countsByType), exemplarCount,
     tensions.length, unresolvedCount, ts);
+
+  // Record explicit cumulative snapshot membership for statements and tensions
+  const insertSnapshotStatement = db.prepare(
+    `INSERT OR IGNORE INTO canon_snapshot_statements (snapshot_id, statement_id) VALUES (?, ?)`,
+  );
+  for (const s of statements) {
+    insertSnapshotStatement.run(snapshotId, s.id);
+  }
+
+  const insertSnapshotTension = db.prepare(
+    `INSERT OR IGNORE INTO canon_snapshot_tensions (snapshot_id, tension_id) VALUES (?, ?)`,
+  );
+  for (const t of tensions) {
+    insertSnapshotTension.run(snapshotId, t.id);
+  }
 
   const snapshot: CanonVersionSnapshot = {
     id: snapshotId,

@@ -4,7 +4,7 @@ import type { ArtifactType, Scope } from "../core/enums.js";
 import type { CanonPacketItem, PacketSelectionReason } from "./review-run-types.js";
 import type { AcceptedTension } from "../curation/curation-types.js";
 import { getStatements } from "../canon/canon-store.js";
-import { getAcceptedTensions } from "../curation/curation-store.js";
+import { getAcceptedTensions, getSnapshotStatements } from "../curation/curation-store.js";
 import { newId } from "../core/ids.js";
 
 export type CanonPacket = {
@@ -36,15 +36,19 @@ export function buildCanonPacket(
   artifactScopes: Scope[],
   candidateText?: string,
 ): CanonPacket {
-  const allAccepted = getStatements(db, projectId, { lifecycle: "accepted" });
-
-  // Filter to canon version if specified
-  const versionFiltered = canonVersion
-    ? allAccepted.filter((s) => s.canon_version === canonVersion || s.canon_version === null)
-    : allAccepted;
-
-  // Exclude retired/superseded
-  const active = versionFiltered.filter((s) => s.lifecycle === "accepted");
+  let active: CanonStatement[];
+  if (canonVersion) {
+    const snapshotStatements = getSnapshotStatements(db, projectId, canonVersion);
+    if (snapshotStatements !== null) {
+      active = snapshotStatements;
+    } else {
+      active = getStatements(db, projectId, { lifecycle: "accepted" }).filter(
+        (s) => s.canon_version === canonVersion,
+      );
+    }
+  } else {
+    active = getStatements(db, projectId, { lifecycle: "accepted" });
+  }
 
   type Scored = CanonStatement & { score: number; reason: PacketSelectionReason };
   const scored: Scored[] = [];

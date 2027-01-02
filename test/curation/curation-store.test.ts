@@ -22,6 +22,7 @@ import {
   freezeCanon,
   createAcceptedTension,
   getAcceptedTensions,
+  getSnapshotStatements,
 } from "../../src/curation/curation-store.js";
 import type { ExtractedStatementCandidate } from "../../src/extraction/extraction-types.js";
 
@@ -405,15 +406,60 @@ describe("curation store", () => {
     it("accepted canon survives multiple freeze cycles", () => {
       const c1 = makeTestCandidate(db, projectId, runId, { text: "V1 thesis" });
       acceptCandidate(db, c1);
-      freezeCanon(db, projectId, "canon-v1");
+      createAcceptedTension(db, {
+        project_id: projectId,
+        canon_version: "pending",
+        title: "V1 tension",
+        description: "First tension",
+        related_statement_ids: [],
+        evidence_refs: [],
+        resolution_note: "Preserved",
+        severity: "high",
+      });
+      const v1 = freezeCanon(db, projectId, "canon-v1");
+      expect(v1.statementCount).toBe(1);
+      expect(v1.tensionCount).toBe(1);
 
-      // Add more canon
+      // Add more canon + tension
       const c2 = makeTestCandidate(db, projectId, runId, { text: "V2 pattern", statement_type: "pattern" });
       acceptCandidate(db, c2);
-      freezeCanon(db, projectId, "canon-v2");
+      createAcceptedTension(db, {
+        project_id: projectId,
+        canon_version: "pending",
+        title: "V2 tension",
+        description: "Second tension",
+        related_statement_ids: [],
+        evidence_refs: [],
+        resolution_note: "Preserved too",
+        severity: "medium",
+      });
+      const v2 = freezeCanon(db, projectId, "canon-v2");
+      expect(v2.statementCount).toBe(2);
+      expect(v2.tensionCount).toBe(2);
+
+      // Add post-v2 unfrozen drafts
+      const c3 = makeTestCandidate(db, projectId, runId, { text: "Unfrozen draft" });
+      acceptCandidate(db, c3);
+      createAcceptedTension(db, {
+        project_id: projectId,
+        canon_version: "pending",
+        title: "Draft tension",
+        description: "Unfrozen",
+        related_statement_ids: [],
+        evidence_refs: [],
+        resolution_note: "Pending",
+        severity: "low",
+      });
 
       const allAccepted = getStatements(db, projectId, { lifecycle: "accepted" });
-      expect(allAccepted.length).toBe(2);
+      expect(allAccepted.length).toBe(3);
+
+      expect(getSnapshotStatements(db, projectId, "canon-v1")?.map((s) => s.text)).toEqual(["V1 thesis"]);
+      expect(getSnapshotStatements(db, projectId, "canon-v2")?.map((s) => s.text).sort()).toEqual(["V1 thesis", "V2 pattern"]);
+      expect(getSnapshotStatements(db, projectId, "nonexistent")).toBeNull();
+
+      expect(getAcceptedTensions(db, projectId, "canon-v1").map((t) => t.title)).toEqual(["V1 tension"]);
+      expect(getAcceptedTensions(db, projectId, "canon-v2").map((t) => t.title).sort()).toEqual(["V1 tension", "V2 tension"]);
     });
   });
 
