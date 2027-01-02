@@ -12,27 +12,34 @@ function Badge({ text, className }) {
 
 // ── Org Matrix Page ──────────────────────────────────────────
 
-function OrgMatrix({ onSelectRepo }) {
+function OrgMatrix({ onSelectRepo, onStatus }) {
   const [data, setData] = useState(null);
-  const [alerts, setAlerts] = useState(null);
 
   useEffect(() => {
-    get('/org/matrix').then(setData);
-    get('/org/alerts').then(setAlerts);
+    let active = true;
+    onStatus?.('Loading org matrix...');
+    get('/org/matrix').then((res) => {
+      if (!active) return;
+      setData(res);
+      onStatus?.(`Loaded ${res.summary.total} repositories.`);
+    });
+    return () => { active = false; };
   }, []);
 
-  if (!data) return h('div', { className: 'empty' }, 'Loading...');
+  if (!data) return h('div', { className: 'empty', role: 'status' }, 'Loading...');
+
+  const alertCounts = data.alert_counts;
 
   return h(Fragment, null,
     h('div', { className: 'stats' },
       h('div', { className: 'stat' }, h('div', { className: 'stat-value' }, data.summary.total), h('div', { className: 'stat-label' }, 'Repos')),
       h('div', { className: 'stat' }, h('div', { className: 'stat-value' }, data.summary.gate_ready), h('div', { className: 'stat-label' }, 'Gate Ready')),
       h('div', { className: 'stat' }, h('div', { className: 'stat-value' }, data.summary.total_statements), h('div', { className: 'stat-label' }, 'Canon Statements')),
-      alerts && h('div', { className: 'stat' }, h('div', { className: 'stat-value' }, alerts.counts.critical + alerts.counts.warning), h('div', { className: 'stat-label' }, 'Active Alerts')),
+      alertCounts && h('div', { className: 'stat' }, h('div', { className: 'stat-value' }, alertCounts.critical + alertCounts.warning), h('div', { className: 'stat-label' }, 'Active Alerts')),
     ),
     h('table', null,
       h('thead', null, h('tr', null,
-        h('th', null, 'Repo'), h('th', null, 'Canon'), h('th', null, 'Statements'), h('th', null, 'Gate'), h('th', null, 'Surfaces'), h('th', null, 'Risks'),
+        h('th', { scope: 'col' }, 'Repo'), h('th', { scope: 'col' }, 'Canon'), h('th', { scope: 'col' }, 'Statements'), h('th', { scope: 'col' }, 'Gate'), h('th', { scope: 'col' }, 'Surfaces'), h('th', { scope: 'col' }, 'Risks'),
       )),
       h('tbody', null, data.statuses.map(r =>
         h('tr', { key: r.slug },
@@ -140,7 +147,7 @@ function ActionHistory({ onRollback }) {
 
   return h('table', null,
     h('thead', null, h('tr', null,
-      h('th', null, 'Status'), h('th', null, 'Action'), h('th', null, 'Target'), h('th', null, 'Change'), h('th', null, 'Reason'), h('th', null, ''),
+      h('th', { scope: 'col' }, 'Status'), h('th', { scope: 'col' }, 'Action'), h('th', { scope: 'col' }, 'Target'), h('th', { scope: 'col' }, 'Change'), h('th', { scope: 'col' }, 'Reason'), h('th', { scope: 'col' }, 'Actions'),
     )),
     h('tbody', null, data.actions.map(a =>
       h('tr', { key: a.id },
@@ -149,7 +156,7 @@ function ActionHistory({ onRollback }) {
         h('td', { className: 'mono' }, a.surface ? `${a.repo_slug}/${a.surface}` : a.repo_slug),
         h('td', null, a.from_mode && a.to_mode ? `${a.from_mode} -> ${a.to_mode}` : '-'),
         h('td', { style: { maxWidth: 300, fontSize: 12 } }, a.reason),
-        h('td', null, a.status === 'applied' && h('button', { className: 'action-btn danger', onClick: () => onRollback(a) }, 'Rollback')),
+        h('td', null, a.status === 'applied' && h('button', { type: 'button', className: 'action-btn danger', onClick: () => onRollback(a) }, 'Rollback')),
       )
     )),
   );
@@ -163,10 +170,14 @@ function Confirmation({ onClose, children }) {
     const opener = document.activeElement;
     const dialog = ref.current;
     dialog.showModal();
-    dialog.querySelector('textarea').focus();
+    dialog.querySelector('textarea')?.focus();
     return () => {
-      dialog.close();
-      opener?.focus();
+      if (dialog.open) dialog.close();
+      if (opener && opener.isConnected && typeof opener.focus === 'function') {
+        opener.focus();
+      } else {
+        document.getElementById('main-content')?.focus();
+      }
     };
   }, []);
   return h('dialog', {
@@ -196,10 +207,11 @@ function ApplyModal({ action, onClose, onConfirm }) {
         preview ? preview.policy_diff : 'Loading...',
       ),
       h('div', { style: { marginBottom: 8, color: '#8b949e' } }, action.description),
-      h('textarea', { 'aria-label': 'Reason', placeholder: 'Reason for this action...', value: reason, onChange: e => setReason(e.target.value) }),
+      h('label', { htmlFor: 'confirmation-reason' }, 'Reason'),
+      h('textarea', { id: 'confirmation-reason', placeholder: 'Reason for this action...', value: reason, onChange: e => setReason(e.target.value) }),
       h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
-        h('button', { className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
-        h('button', { className: 'action-btn', disabled: !reason, onClick: () => onConfirm({ repo: action.repo_slug, surface: action.surface, to: toMode, reason }) }, 'Apply'),
+        h('button', { type: 'button', className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
+        h('button', { type: 'button', className: 'action-btn', disabled: !reason.trim(), onClick: () => onConfirm({ repo: action.repo_slug, surface: action.surface, to: toMode, reason: reason.trim() }) }, 'Apply'),
       ),
     ),
   );
@@ -217,10 +229,11 @@ function RollbackModal({ action, onClose, onConfirm }) {
         h('strong', null, `${action.repo_slug}/${action.surface || ''}`), ': ',
         `${action.from_mode} -> ${action.to_mode}`,
       ),
-      h('textarea', { 'aria-label': 'Reason', placeholder: 'Reason for rollback...', value: reason, onChange: e => setReason(e.target.value) }),
+      h('label', { htmlFor: 'confirmation-reason' }, 'Reason'),
+      h('textarea', { id: 'confirmation-reason', placeholder: 'Reason for rollback...', value: reason, onChange: e => setReason(e.target.value) }),
       h('div', { style: { display: 'flex', gap: 8, justifyContent: 'flex-end' } },
-        h('button', { className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
-        h('button', { className: 'action-btn danger', disabled: !reason, onClick: () => onConfirm({ id: action.id, reason }) }, 'Rollback'),
+        h('button', { type: 'button', className: 'action-btn', style: { background: '#21262d' }, onClick: onClose }, 'Cancel'),
+        h('button', { type: 'button', className: 'action-btn danger', disabled: !reason.trim(), onClick: () => onConfirm({ id: action.id, reason: reason.trim() }) }, 'Rollback'),
       ),
     ),
   );
@@ -234,18 +247,21 @@ function App() {
   const [applyTarget, setApplyTarget] = useState(null);
   const [rollbackTarget, setRollbackTarget] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [statusMessage, setStatusMessage] = useState('');
 
   const refresh = () => setRefreshKey(k => k + 1);
 
   const handleApply = async (opts) => {
-    await post('/org/actions/apply', opts);
+    const res = await post('/org/actions/apply', opts);
     setApplyTarget(null);
+    setStatusMessage(res.error ? `Action failed: ${res.error}` : `Applied action for ${opts.repo}/${opts.surface}.`);
     refresh();
   };
 
   const handleRollback = async (opts) => {
-    await post('/org/actions/rollback', opts);
+    const res = await post('/org/actions/rollback', opts);
     setRollbackTarget(null);
+    setStatusMessage(res.error ? `Rollback failed: ${res.error}` : 'Action rolled back.');
     refresh();
   };
 
@@ -253,7 +269,7 @@ function App() {
   if (selectedRepo) {
     content = h(RepoDetail, { key: refreshKey, slug: selectedRepo, onBack: () => setSelectedRepo(null) });
   } else if (page === 'matrix') {
-    content = h(OrgMatrix, { key: refreshKey, onSelectRepo: setSelectedRepo });
+    content = h(OrgMatrix, { key: refreshKey, onSelectRepo: setSelectedRepo, onStatus: setStatusMessage });
   } else if (page === 'queue') {
     content = h(QueuePage, { key: refreshKey, onApply: setApplyTarget });
   } else if (page === 'history') {
@@ -261,14 +277,17 @@ function App() {
   }
 
   return h('div', { className: 'app' },
-    h('h1', null, 'Taste Engine'),
-    h('div', { className: 'subtitle' }, 'Operator Workbench'),
-    h('nav', null,
-      h('button', { className: page === 'matrix' && !selectedRepo ? 'active' : '', onClick: () => { setPage('matrix'); setSelectedRepo(null); } }, 'Org Matrix'),
-      h('button', { className: page === 'queue' ? 'active' : '', onClick: () => { setPage('queue'); setSelectedRepo(null); } }, 'Queue'),
-      h('button', { className: page === 'history' ? 'active' : '', onClick: () => { setPage('history'); setSelectedRepo(null); } }, 'History'),
+    h('header', null,
+      h('h1', null, 'Taste Engine'),
+      h('div', { className: 'subtitle' }, 'Operator Workbench'),
+      h('nav', { 'aria-label': 'Workbench navigation' },
+        h('button', { type: 'button', className: page === 'matrix' && !selectedRepo ? 'active' : '', 'aria-current': page === 'matrix' && !selectedRepo ? 'page' : undefined, onClick: () => { setPage('matrix'); setSelectedRepo(null); } }, 'Org Matrix'),
+        h('button', { type: 'button', className: page === 'queue' && !selectedRepo ? 'active' : '', 'aria-current': page === 'queue' && !selectedRepo ? 'page' : undefined, onClick: () => { setPage('queue'); setSelectedRepo(null); } }, 'Queue'),
+        h('button', { type: 'button', className: page === 'history' && !selectedRepo ? 'active' : '', 'aria-current': page === 'history' && !selectedRepo ? 'page' : undefined, onClick: () => { setPage('history'); setSelectedRepo(null); } }, 'History'),
+      ),
     ),
-    content,
+    h('div', { role: 'status', 'aria-live': 'polite', className: 'sr-only' }, statusMessage),
+    h('main', { id: 'main-content', tabIndex: -1 }, content),
     applyTarget && h(ApplyModal, { action: applyTarget, onClose: () => setApplyTarget(null), onConfirm: handleApply }),
     rollbackTarget && h(RollbackModal, { action: rollbackTarget, onClose: () => setRollbackTarget(null), onConfirm: handleRollback }),
   );

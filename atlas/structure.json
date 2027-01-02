@@ -36,11 +36,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "b8d5f0f40fe508da606c093533068a1685523c888d6f54503b29e57d6599977a",
+          "hash": "f43b1c7865087959c54d516d1febb2425e01bffa960cf88ccd9e623ec417eafd",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "926d865c8e6d61a69808466ec614d6a6d6f2927f7e3ec7037cf15d7d21e44542",
+          "hash": "12e9af3d5c040f07385a02f6c4f4bb6d238d46cb0a119f0cbfeac6d06f3f07ac",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -1010,32 +1010,62 @@
           ],
           "failurePaths": [
             {
+              "in": "hasUnsafeSymlinkOrEscape",
+              "kind": "catch",
+              "line": 30
+            },
+            {
+              "in": "assertSafePath",
+              "kind": "throw",
+              "line": 42
+            },
+            {
+              "in": "safeCopyRegularFile",
+              "kind": "catch",
+              "line": 50
+            },
+            {
+              "in": "safeCopyRegularFile",
+              "kind": "throw",
+              "line": 52
+            },
+            {
               "in": "backupRepo",
               "kind": "throw",
-              "line": 38
+              "line": 91
             },
             {
               "in": "backupPortfolio",
               "kind": "throw",
-              "line": 84
+              "line": 138
             },
             {
               "in": "restoreBackup",
               "kind": "throw",
-              "line": 147
+              "line": 204
+            },
+            {
+              "in": "restoreBackup",
+              "kind": "catch",
+              "line": 245
+            },
+            {
+              "in": "restoreBackup",
+              "kind": "throw",
+              "line": 250
             },
             {
               "in": "importState",
               "kind": "catch",
-              "line": 233
+              "line": 321
             },
             {
               "in": "importState",
               "kind": "throw",
-              "line": 234
+              "line": 322
             }
           ],
-          "hash": "e793cdff1bcc6a818e30f1c14740ac31e072c78ed978acc3326265239b43ecfc",
+          "hash": "ac54d08238d684a67fb710c351ae74937f3e2eb58ae87014d1c079556cf01cd5",
           "importOrder": [
             "src/util/timestamps.ts",
             "src/util/json.ts",
@@ -1870,10 +1900,48 @@
             "defaultConfig",
             "isInitialized",
             "loadConfig",
+            "resolveContainedRepoPath",
             "saveConfig",
             "tasteDir"
           ],
-          "hash": "4dd09f1a6ec1f84181a6fad6ad5875f6e6ba0998dbf87442dc5fcaa0c4968421",
+          "failurePaths": [
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 20
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 38
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "catch",
+              "line": 40
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 41
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 46
+            },
+            {
+              "in": "resolveContainedRepoPath",
+              "kind": "throw",
+              "line": 50
+            }
+          ],
+          "hash": "3ce429a2d190d493df3988e31b975d840769b6f2ee17b0b8259d1c384be8f1b0",
           "importsFiles": [
             "src/core/types.ts",
             "src/core/validate.ts",
@@ -1884,11 +1952,11 @@
         {
           "entry": "policyAction",
           "entryRule": 1,
-          "hash": "1c2530ab1cfca7cd69f2cc347b9f1796e23db3829bd402c168d8064d81d9fb36",
+          "hash": "23328cf2005e795927731872e7b2da08467608498332fed47ddede73cb0dad21",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 4,
               "names": [
                 {
                   "name": "Command"
@@ -1959,7 +2027,7 @@
             {
               "calls": [
                 {
-                  "line": 549,
+                  "line": 554,
                   "name": "ARTIFACT_TYPES",
                   "passed": true,
                   "target": {
@@ -1967,7 +2035,7 @@
                   }
                 },
                 {
-                  "line": 550,
+                  "line": 555,
                   "name": "ENFORCEMENT_MODES",
                   "passed": true,
                   "target": {
@@ -2002,7 +2070,24 @@
           "path": "src/core/types.ts"
         },
         {
-          "hash": "6de281c72d91e656abc52647969538d4fdd3510fb0be67e8c5d6ef67cb1dd644",
+          "exports": [
+            "assertLocalOllamaUrl",
+            "isLocalOllamaUrl",
+            "isSafeRelativeRepoPath"
+          ],
+          "failurePaths": [
+            {
+              "in": "isLocalOllamaUrl",
+              "kind": "catch",
+              "line": 169
+            },
+            {
+              "in": "assertLocalOllamaUrl",
+              "kind": "throw",
+              "line": 176
+            }
+          ],
+          "hash": "1b88ddff1f3d13da6685de9f3ea7dd5f74985ed7c18183ec1275969b1124b290",
           "importNames": [
             {
               "form": "import",
@@ -2822,31 +2907,42 @@
             "buildOrgStatus",
             "buildOverrideHotspots",
             "buildPromotionQueue",
+            "buildRepoStatus",
             "generateOrgRecommendations"
           ],
           "failurePaths": [
             {
-              "in": "buildOrgStatus",
+              "in": "readSingleRepoStatus",
               "kind": "catch",
-              "line": 57
+              "line": 51
+            },
+            {
+              "in": "readSingleRepoStatus",
+              "kind": "catch",
+              "line": 58
+            },
+            {
+              "in": "buildRepoStatus",
+              "kind": "catch",
+              "line": 99
+            },
+            {
+              "in": "buildRepoStatus",
+              "kind": "catch",
+              "line": 109
             },
             {
               "in": "buildOrgStatus",
               "kind": "catch",
-              "line": 64
-            },
-            {
-              "in": "buildOrgStatus",
-              "kind": "catch",
-              "line": 91
+              "line": 126
             },
             {
               "in": "buildOverrideHotspots",
               "kind": "catch",
-              "line": 226
+              "line": 261
             }
           ],
-          "hash": "078785add154250107cfee95ac924d80c2f5ea5805c0c85ec7e7360449890aaa",
+          "hash": "1a52970a0f2364641ccad637e3a6d3d02966f08915c4dd1a3974203c1d5dbf35",
           "importNames": [
             {
               "form": "import",
@@ -2865,13 +2961,15 @@
             "src/org/org-types.ts",
             "src/cli/config.ts",
             "src/gate/policy.ts",
-            "src/core/enums.ts"
+            "src/core/enums.ts",
+            "src/org/repo-path.ts"
           ],
           "importsFiles": [
             "src/cli/config.ts",
             "src/core/enums.ts",
             "src/gate/policy.ts",
-            "src/org/org-types.ts"
+            "src/org/org-types.ts",
+            "src/org/repo-path.ts"
           ],
           "packages": [
             {
@@ -2915,15 +3013,15 @@
             {
               "in": "discoverRepos",
               "kind": "catch",
-              "line": 85
+              "line": 90
             },
             {
               "in": "detectDriftFamilies",
               "kind": "catch",
-              "line": 130
+              "line": 142
             }
           ],
-          "hash": "79659318275c6f32071b7e78dbcab16e6b94ebdd10b85c6097a59558902d6257",
+          "hash": "b634f748ecb88e91f37d5ce76131c4cbbf9289e7601e82afec4c30ac38a134dd",
           "importNames": [
             {
               "form": "import",
@@ -2959,7 +3057,7 @@
           "path": "src/portfolio/portfolio-engine.ts"
         },
         {
-          "hash": "a49570dcae3073f81208ebe58e6dc400886a897fc4c0c35a221071198542e275",
+          "hash": "eadee943c602bf06a8161d816ba998ebeeeaeef63fe028ce019f17db2f802c04",
           "path": "src/portfolio/portfolio-types.ts"
         },
         {
@@ -2970,11 +3068,16 @@
             {
               "in": "checkOllamaHealth",
               "kind": "catch",
-              "line": 41
+              "line": 50
             }
           ],
-          "hash": "e02c2fd3bba868b8b872f84a5ad198e72a37bd817c6d6b2635c84186ebbefb0b",
+          "hash": "8cb5e8f14b7e0b565d2fa2d728ebc31b94e7e438ce51f07c2acac88337af3b1c",
+          "importOrder": [
+            "src/providers/ollama/ollama-types.ts",
+            "src/core/validate.ts"
+          ],
           "importsFiles": [
+            "src/core/validate.ts",
             "src/providers/ollama/ollama-types.ts"
           ],
           "path": "src/providers/ollama/ollama-health.ts"
@@ -2984,21 +3087,23 @@
             {
               "in": "completeJson",
               "kind": "catch",
-              "line": 78
+              "line": 80
             },
             {
               "in": "completeJson",
               "kind": "catch",
-              "line": 93
+              "line": 95
             }
           ],
-          "hash": "f36f5018bfe65782b38f6ce6cd877265791918c4e85a39eeaeb1eb0c99e38586",
+          "hash": "54ac045dff60e84fe76b378c497bb87c123573325743d0a643c88b978fcdfcff",
           "importOrder": [
             "src/providers/provider.ts",
             "src/providers/ollama/ollama-types.ts",
-            "src/providers/ollama/ollama-health.ts"
+            "src/providers/ollama/ollama-health.ts",
+            "src/core/validate.ts"
           ],
           "importsFiles": [
+            "src/core/validate.ts",
             "src/providers/ollama/ollama-health.ts",
             "src/providers/ollama/ollama-types.ts",
             "src/providers/provider.ts"
@@ -3547,15 +3652,15 @@
             {
               "in": "checkRepoSlug",
               "kind": "catch",
-              "line": 33
+              "line": 41
             },
             {
               "in": "checkRepoSlug",
               "kind": "throw",
-              "line": 35
+              "line": 43
             }
           ],
-          "hash": "5ead2034c0f211e0a108939a2a44fa1ba8f3a6d49fd17c41258da32324185cf8",
+          "hash": "569aaeb4e5038582a47b6c40de8a5e06d47f37268d54d23eed92ed8acb19d646",
           "importNames": [
             {
               "form": "import",
@@ -3576,10 +3681,12 @@
             "src/org/org-actions.ts",
             "src/portfolio/portfolio-engine.ts",
             "src/org/repo-path.ts",
+            "src/core/enums.ts",
             "src/gate/gate-types.ts",
             "src/watchtower/watchtower-engine.ts"
           ],
           "importsFiles": [
+            "src/core/enums.ts",
             "src/gate/gate-types.ts",
             "src/org/org-actions.ts",
             "src/org/org-alerts.ts",
@@ -3627,11 +3734,11 @@
           "path": "src/workbench/server.ts"
         },
         {
-          "hash": "adc8af9b3df5c74f384c5365d3925cf0db647a3ef5693e60902184f024305d50",
+          "hash": "d71c61fa121edc48be6786fb491cdc52683c343905ff77e83752c9c5b04d0e16",
           "path": "src/workbench/ui/app.js"
         },
         {
-          "hash": "bc9ac3ce28f3335de006a044d4f8c2d2b5cb7b5918d8ad18d62e95e8d0e840bf",
+          "hash": "620b83479f3b570b9606417f70d5b51def2d481bd6195da2e2e9fd64437503fa",
           "path": "src/workbench/ui/index.html"
         }
       ],
@@ -3643,14 +3750,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 75,
+          "reads": 66,
           "where": [
             "caller"
           ],
-          "writes": 15
+          "writes": 11
         },
         {
-          "reads": 4,
+          "reads": 6,
           "where": [
             "caller",
             "cwd"
@@ -3708,13 +3815,13 @@
           "writes": 0
         }
       ],
-      "outsideReads": 88,
-      "outsideWrites": 19,
+      "outsideReads": 81,
+      "outsideWrites": 15,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 51,
+      "testedBy": 52,
       "unresolvedSites": 0
     },
     {
@@ -6375,6 +6482,81 @@
           ],
           "path": "test/watchtower/watchtower-engine.test.ts",
           "testFramework": "vitest"
+        },
+        {
+          "hash": "f6891cc8cfcf3a9196b63caf766e3683c5c78ac00459e5c07db7a6cc2794d337",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/core/validate.ts",
+            "src/cli/config.ts",
+            "src/providers/ollama/ollama-provider.ts",
+            "src/providers/ollama/ollama-health.ts",
+            "src/backup/backup-engine.ts",
+            "src/db/sqlite.ts",
+            "src/db/migrate.ts",
+            "src/canon/canon-store.ts",
+            "src/org/org-engine.ts",
+            "src/portfolio/portfolio-engine.ts",
+            "src/workbench/api.ts",
+            "src/org/org-actions.ts",
+            "src/gate/policy.ts",
+            "src/gate/policy-types.ts",
+            "src/util/json.ts"
+          ],
+          "importsFiles": [
+            "src/backup/backup-engine.ts",
+            "src/canon/canon-store.ts",
+            "src/cli/config.ts",
+            "src/core/validate.ts",
+            "src/db/migrate.ts",
+            "src/db/sqlite.ts",
+            "src/gate/policy-types.ts",
+            "src/gate/policy.ts",
+            "src/org/org-actions.ts",
+            "src/org/org-engine.ts",
+            "src/portfolio/portfolio-engine.ts",
+            "src/providers/ollama/ollama-health.ts",
+            "src/providers/ollama/ollama-provider.ts",
+            "src/util/json.ts",
+            "src/workbench/api.ts"
+          ],
+          "names": [
+            "src/cli/index.ts",
+            "src/workbench/ui/app.js"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/wave-g14-remediation.test.ts",
+          "testFramework": "vitest"
         }
       ],
       "globs": [
@@ -6530,7 +6712,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "readers": [],
@@ -6570,7 +6752,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 51,
+          "files": 52,
           "job": "ci",
           "junit": true,
           "runner": "vitest",
@@ -7066,7 +7248,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "readers": [],
@@ -7137,7 +7319,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 51,
+          "files": 52,
           "job": "verify",
           "runner": "vitest",
           "step": "Typecheck & test suite",
@@ -7287,8 +7469,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d45fdfe906dcba64d1053187e74876dd5224a321",
-    "tracked": 257
+    "commit": "bbcae6c346bfc0233b4df2241f2e40a24814c34f",
+    "tracked": 258
   },
   "landings": [
     {
@@ -7471,6 +7653,11 @@
         {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
+        },
+        {
+          "by": "src/cli/index.ts",
+          "call": "readFileSync",
+          "confidence": "ast"
         },
         {
           "by": "test/gate/policy.test.ts",
@@ -7774,6 +7961,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 51,
+  "testFiles": 52,
   "unassigned": []
 }

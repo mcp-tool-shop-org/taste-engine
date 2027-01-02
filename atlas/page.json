@@ -32,32 +32,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 3,
+      "changed": 14,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "landing",
-        "sentence": "README.md is now also read by test/gate/gate-engine.test.ts.",
+        "sentence": "package.json is now also read by src/cli/index.ts.",
         "subjects": [
-          "README.md",
-          "test/gate/gate-engine.test.ts"
+          "package.json",
+          "src/cli/index.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "3 files changed content, across 2 parts.",
+        "sentence": "1 file added and 14 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "11c27bd2ea509183053c94e20b63467f5208fca4",
-      "generatedAt": "2027-01-02T04:37:16.622Z"
+      "commit": "d45fdfe906dcba64d1053187e74876dd5224a321",
+      "generatedAt": "2027-01-02T06:53:12.863Z"
     },
     "unchanged": false
   },
@@ -66,9 +66,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d45fdfe906dcba64d1053187e74876dd5224a321",
-  "defaultBranch": "fix/gate-review-errors",
-  "derived": "11 parts, mostly TypeScript (148 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
+  "commit": "bbcae6c346bfc0233b4df2241f2e40a24814c34f",
+  "defaultBranch": "main",
+  "derived": "11 parts, mostly TypeScript (149 files), shell (7), JavaScript (3), CSS (2), Astro (1) and HTML (1). Work enters through 5 doors; CI and Release each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run taste.",
   "doors": [
     {
       "builds": [
@@ -91,7 +91,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "runs": [
@@ -130,7 +130,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 51
+          "files": 52
         }
       ],
       "runs": [
@@ -241,11 +241,11 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T06:53:12.863Z",
+  "generatedAt": "2027-01-02T09:08:16.217Z",
   "limits": [
     "7 reads use paths built at run time and are not named here.",
-    "15 writes and 75 reads go to a path their caller passes, not to this repository.",
-    "4 writes and 13 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
+    "11 writes and 66 reads go to a path their caller passes, not to this repository.",
+    "4 writes and 15 reads go to the directory the command is run in or a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -276,9 +276,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 51,
+  "testFiles": 52,
   "testedBy": {
-    "src": 51
+    "src": 52
   },
   "testedCodeParts": 1,
   "unnamedWrites": 0,

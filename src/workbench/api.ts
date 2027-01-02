@@ -1,10 +1,18 @@
 import express from "express";
-import { buildOrgStatus, buildPromotionQueue, buildDemotionQueue, buildOverrideHotspots, generateOrgRecommendations } from "../org/org-engine.js";
+import { buildOrgStatus, buildRepoStatus, buildPromotionQueue, buildDemotionQueue, generateOrgRecommendations } from "../org/org-engine.js";
 import { generateOrgAlerts } from "../org/org-alerts.js";
 import { createAction, previewAction, applyAction, rollbackAction, getActions, getActionHistory } from "../org/org-actions.js";
 import { discoverRepos, buildPortfolioMatrix, detectDriftFamilies, generatePortfolioFindings } from "../portfolio/portfolio-engine.js";
 import { InvalidRepoSlugError, resolveRepoDir } from "../org/repo-path.js";
-import type { EnforcementMode } from "../gate/gate-types.js";
+import { ARTIFACT_TYPES } from "../core/enums.js";
+import { ENFORCEMENT_MODES, type EnforcementMode } from "../gate/gate-types.js";
+
+const VALID_SURFACES = new Set<string>(ARTIFACT_TYPES);
+const VALID_MODES = new Set<string>(ENFORCEMENT_MODES);
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
 
 export function createApi(portfolioDir: string, port: number = 3200) {
   const app = express();
@@ -36,12 +44,53 @@ export function createApi(portfolioDir: string, port: number = 3200) {
     }
   };
 
+  const validateActionInput = (
+    body: Record<string, unknown> | undefined,
+    requireReason: boolean,
+  ): { error: string } | { repo: string; surface: string; to: EnforcementMode; reason: string } => {
+    const repo = body?.repo;
+    const surface = body?.surface;
+    const to = body?.to;
+    const reason = body?.reason;
+    if (!isNonEmptyString(repo) || !isNonEmptyString(surface) || !isNonEmptyString(to)) {
+      return { error: requireReason ? "repo, surface, to, reason required" : "repo, surface, to required" };
+    }
+    if (requireReason && !isNonEmptyString(reason)) {
+      return { error: "repo, surface, to, reason required" };
+    }
+    const slugError = checkRepoSlug(repo);
+    if (slugError) return { error: slugError };
+    if (!VALID_SURFACES.has(surface)) {
+      return { error: `Invalid surface: must be one of ${ARTIFACT_TYPES.join(", ")}` };
+    }
+    if (!VALID_MODES.has(to)) {
+      return { error: `Invalid mode: must be one of ${ENFORCEMENT_MODES.join(", ")}` };
+    }
+    return {
+      repo,
+      surface,
+      to: to as EnforcementMode,
+      reason: typeof reason === "string" ? reason.trim() : "",
+    };
+  };
+
   // ── Org Matrix ─────────────────────────────────────────────
   app.get("/api/org/matrix", (_req, res) => {
     const statuses = buildOrgStatus(portfolioDir);
-    const promotions = buildPromotionQueue(statuses);
-    const demotions = buildDemotionQueue(statuses);
-    res.json({ statuses, summary: { total: statuses.length, gate_ready: statuses.filter((s) => s.gate_ready).length, total_statements: statuses.reduce((s, r) => s + r.statement_count, 0) } });
+    const alerts = generateOrgAlerts(statuses, portfolioDir);
+    res.json({
+      statuses,
+      summary: {
+        total: statuses.length,
+        gate_ready: statuses.filter((s) => s.gate_ready).length,
+        total_statements: statuses.reduce((s, r) => s + r.statement_count, 0),
+      },
+      alert_counts: {
+        critical: alerts.filter((a) => a.severity === "critical").length,
+        warning: alerts.filter((a) => a.severity === "warning").length,
+        info: alerts.filter((a) => a.severity === "info").length,
+      },
+    });
   });
 
   // ── Alerts ─────────────────────────────────────────────────
@@ -62,37 +111,38 @@ export function createApi(portfolioDir: string, port: number = 3200) {
 
   // ── Repo Detail ────────────────────────────────────────────
   app.get("/api/org/repo/:slug", (req, res) => {
-    const statuses = buildOrgStatus(portfolioDir);
-    const repo = statuses.find((s) => s.slug === req.params.slug);
+    const slugError = checkRepoSlug(req.params.slug);
+    if (slugError) return res.status(400).json({ error: slugError });
+    const repo = buildRepoStatus(portfolioDir, req.params.slug);
     if (!repo) return res.status(404).json({ error: "Repo not found" });
 
-    const alerts = generateOrgAlerts(statuses, portfolioDir).filter((a) => a.repo_slug === req.params.slug);
+    const alerts = generateOrgAlerts([repo], portfolioDir).filter((a) => a.repo_slug === req.params.slug);
     const actions = getActions(portfolioDir, { repo: req.params.slug });
     res.json({ repo, alerts, actions });
   });
 
   // ── Action Preview ─────────────────────────────────────────
   app.post("/api/org/actions/preview", (req, res) => {
-    const { repo, surface, to } = req.body;
-    if (!repo || !surface || !to) return res.status(400).json({ error: "repo, surface, to required" });
-    const slugError = checkRepoSlug(repo);
-    if (slugError) return res.status(400).json({ error: slugError });
-    const preview = previewAction(portfolioDir, repo, surface, to as EnforcementMode);
+    const parsed = validateActionInput(req.body, false);
+    if ("error" in parsed) return res.status(400).json({ error: parsed.error });
+    const preview = previewAction(portfolioDir, parsed.repo, parsed.surface, parsed.to);
     res.json(preview);
   });
 
   // ── Action Apply ───────────────────────────────────────────
   app.post("/api/org/actions/apply", (req, res) => {
-    const { repo, surface, to, reason } = req.body;
-    if (!repo || !surface || !to || !reason) return res.status(400).json({ error: "repo, surface, to, reason required" });
-    const slugError = checkRepoSlug(repo);
-    if (slugError) return res.status(400).json({ error: slugError });
+    const parsed = validateActionInput(req.body, true);
+    if ("error" in parsed) return res.status(400).json({ error: parsed.error });
 
-    const preview = previewAction(portfolioDir, repo, surface, to as EnforcementMode);
+    const preview = previewAction(portfolioDir, parsed.repo, parsed.surface, parsed.to);
     const action = createAction(portfolioDir, {
-      kind: to === "advisory" ? "demote" : "promote",
-      repo_slug: repo, surface, from_mode: preview.current_policy_mode, to_mode: to as EnforcementMode,
-      reason, evidence: "Workbench action",
+      kind: parsed.to === "advisory" ? "demote" : "promote",
+      repo_slug: parsed.repo,
+      surface: parsed.surface,
+      from_mode: preview.current_policy_mode,
+      to_mode: parsed.to,
+      reason: parsed.reason,
+      evidence: "Workbench action",
     });
 
     const result = applyAction(portfolioDir, action.id);
@@ -102,9 +152,11 @@ export function createApi(portfolioDir: string, port: number = 3200) {
 
   // ── Action Rollback ────────────────────────────────────────
   app.post("/api/org/actions/rollback", (req, res) => {
-    const { id, reason } = req.body;
-    if (!id || !reason) return res.status(400).json({ error: "id, reason required" });
-    const result = rollbackAction(portfolioDir, id, reason);
+    const { id, reason } = req.body ?? {};
+    if (!isNonEmptyString(id) || !isNonEmptyString(reason)) {
+      return res.status(400).json({ error: "id, reason required" });
+    }
+    const result = rollbackAction(portfolioDir, id.trim(), reason.trim());
     if (!result.success) return res.status(400).json({ error: result.error });
     res.json({ success: true });
   });

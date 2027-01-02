@@ -148,13 +148,56 @@ export const RevisionSuggestionSchema = z.object({
 
 // ── Config ──────────────────────────────────────────────────────
 
+const LOOPBACK_IPV4_RE = /^127(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+
+export function isSafeRelativeRepoPath(value: string): boolean {
+  if (!value || value.includes("\0")) return false;
+  if (/^[A-Za-z]:/.test(value) || value.startsWith("/") || value.startsWith("\\")) {
+    return false;
+  }
+  const segments = value.split(/[\\/]+/);
+  return !segments.some((seg) => seg === "..");
+}
+
+export function isLocalOllamaUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    return host === "localhost" || host === "::1" || LOOPBACK_IPV4_RE.test(host);
+  } catch {
+    return false;
+  }
+}
+
+export function assertLocalOllamaUrl(value: string): string {
+  if (!isLocalOllamaUrl(value)) {
+    throw new Error(
+      "Ollama baseUrl must use http(s) on a loopback host (localhost, 127.0.0.0/8, or ::1)",
+    );
+  }
+  return value.replace(/\/+$/, "");
+}
+
 export const TasteConfigSchema = z.object({
   projectSlug: nonEmptyString,
-  dbPath: nonEmptyString,
-  canonDir: nonEmptyString,
+  dbPath: nonEmptyString.refine(
+    isSafeRelativeRepoPath,
+    "dbPath must be a relative path within the repository root",
+  ),
+  canonDir: nonEmptyString.refine(
+    isSafeRelativeRepoPath,
+    "canonDir must be a relative path within the repository root",
+  ),
   provider: z.object({
     kind: z.literal("ollama"),
-    baseUrl: z.url(),
+    baseUrl: z
+      .url()
+      .refine(
+        isLocalOllamaUrl,
+        "Ollama baseUrl must use http(s) on a loopback host (localhost, 127.0.0.0/8, or ::1)",
+      ),
     model: nonEmptyString,
   }),
 });

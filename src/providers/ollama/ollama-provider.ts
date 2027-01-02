@@ -6,6 +6,7 @@ import type {
 } from "../provider.js";
 import type { OllamaGenerateRequest, OllamaGenerateResponse } from "./ollama-types.js";
 import { checkOllamaHealth } from "./ollama-health.js";
+import { assertLocalOllamaUrl } from "../../core/validate.js";
 
 const DEFAULT_TIMEOUT_MS = 300_000; // 5 minutes for generation
 const HEALTH_TIMEOUT_MS = 5_000;
@@ -16,7 +17,7 @@ export class OllamaProvider implements LlmProvider {
   private timeoutMs: number;
 
   constructor(opts: { baseUrl: string; model: string; timeoutMs?: number }) {
-    this.baseUrl = opts.baseUrl.replace(/\/+$/, "");
+    this.baseUrl = assertLocalOllamaUrl(opts.baseUrl);
     this.model = opts.model;
     this.timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   }
@@ -54,6 +55,7 @@ export class OllamaProvider implements LlmProvider {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        redirect: "error",
         signal: controller.signal,
       });
       clearTimeout(timer);

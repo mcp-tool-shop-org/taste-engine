@@ -67,6 +67,10 @@ export function discoverRepos(portfolioDir: string): PortfolioRepo[] {
       const warnSurfaces = policy.surfaces.filter((s) => s.mode === "warn").map((s) => s.artifact_type);
       const requiredSurfaces = policy.surfaces.filter((s) => s.mode === "required").map((s) => s.artifact_type);
 
+      const antiPatterns = (db.prepare(
+        "SELECT text FROM canon_statements WHERE project_id = ? AND statement_type = 'anti_pattern' AND lifecycle = 'accepted'",
+      ).all(project.id) as { text: string }[]).map((r) => r.text);
+
       repos.push({
         slug: config.projectSlug,
         name: project.name,
@@ -79,6 +83,7 @@ export function discoverRepos(portfolioDir: string): PortfolioRepo[] {
         surfaces_at_warn: warnSurfaces,
         surfaces_at_required: requiredSurfaces,
         sparse_warnings: sparseWarnings,
+        anti_patterns: antiPatterns,
       });
 
       db.close();
@@ -115,18 +120,25 @@ export function detectDriftFamilies(repos: PortfolioRepo[]): DriftFamily[] {
   const antiPatternsByRepo = new Map<string, string[]>();
 
   for (const repo of repos) {
+    if (repo.anti_patterns !== undefined) {
+      antiPatternsByRepo.set(repo.slug, repo.anti_patterns);
+      continue;
+    }
     if (!existsSync(repo.db_path)) continue;
     try {
       const db = new Database(repo.db_path, { readonly: true });
-      const project = db.prepare("SELECT id FROM projects LIMIT 1").get() as any;
-      if (!project) { db.close(); continue; }
+      try {
+        const project = db.prepare("SELECT id FROM projects LIMIT 1").get() as any;
+        if (!project) continue;
 
-      const antiPatterns = db.prepare(
-        "SELECT text FROM canon_statements WHERE project_id = ? AND statement_type = 'anti_pattern' AND lifecycle = 'accepted'",
-      ).all(project.id) as { text: string }[];
+        const antiPatterns = db.prepare(
+          "SELECT text FROM canon_statements WHERE project_id = ? AND statement_type = 'anti_pattern' AND lifecycle = 'accepted'",
+        ).all(project.id) as { text: string }[];
 
-      antiPatternsByRepo.set(repo.slug, antiPatterns.map((r) => r.text));
-      db.close();
+        antiPatternsByRepo.set(repo.slug, antiPatterns.map((r) => r.text));
+      } finally {
+        db.close();
+      }
     } catch { /* skip */ }
   }
 

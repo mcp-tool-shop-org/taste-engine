@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { readFileSync } from "node:fs";
 import { Command, Option } from "commander";
 import { ARTIFACT_TYPES } from "../core/enums.js";
 import { ENFORCEMENT_MODES } from "../gate/gate-types.js";
@@ -63,10 +64,14 @@ program.hook("preAction", (_, command) => {
   }
 });
 
+const { version: CLI_VERSION } = JSON.parse(
+  readFileSync(new URL("../../package.json", import.meta.url), "utf-8"),
+) as { version: string };
+
 program
   .name("taste")
   .description("Canon-and-judgment system for creative and product work")
-  .version("1.0.0");
+  .version(CLI_VERSION);
 
 program
   .command("init <slug>")
