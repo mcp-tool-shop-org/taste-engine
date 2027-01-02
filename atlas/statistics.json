@@ -163,7 +163,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -179,7 +179,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     }
   ],
@@ -222,9 +222,54 @@
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 2,
-        "lines": 2,
+        "commits": 1,
+        "lines": 14,
+        "path": "QUICKSTART.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.es.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.fr.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.hi.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.it.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.ja.md"
+      },
+      {
+        "commits": 3,
+        "lines": 10,
         "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.pt-BR.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "README.zh.md"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "RUNBOOK.md"
       },
       {
         "commits": 1,
@@ -232,8 +277,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 9,
-        "lines": 303,
+        "commits": 10,
+        "lines": 332,
         "path": "atlas/README.md"
       },
       {
@@ -242,18 +287,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 9,
-        "lines": 922,
+        "commits": 10,
+        "lines": 1044,
         "path": "atlas/page.json"
       },
       {
-        "commits": 9,
-        "lines": 5707,
+        "commits": 10,
+        "lines": 5979,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 9,
-        "lines": 12400,
+        "commits": 10,
+        "lines": 13524,
         "path": "atlas/structure.json"
       },
       {
@@ -283,6 +328,11 @@
       },
       {
         "commits": 1,
+        "lines": 8,
+        "path": "samples/gate-policy.json"
+      },
+      {
+        "commits": 1,
         "lines": 5,
         "path": "site/astro.config.mjs"
       },
@@ -307,14 +357,49 @@
         "path": "src/canon/canon-files.ts"
       },
       {
-        "commits": 1,
-        "lines": 7,
+        "commits": 2,
+        "lines": 27,
         "path": "src/cli/commands/curate.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "src/cli/commands/extract.ts"
       },
       {
         "commits": 1,
         "lines": 84,
         "path": "src/cli/commands/gate.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "src/cli/commands/org.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "src/cli/commands/redirect.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "src/cli/commands/repair.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "src/cli/commands/review.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "src/cli/commands/revise.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "src/cli/index.ts"
       },
       {
         "commits": 2,
@@ -352,8 +437,8 @@
         "path": "src/gate/gate-types.ts"
       },
       {
-        "commits": 2,
-        "lines": 43,
+        "commits": 3,
+        "lines": 44,
         "path": "src/gate/policy.ts"
       },
       {
@@ -413,6 +498,16 @@
       },
       {
         "commits": 1,
+        "lines": 167,
+        "path": "test/cli/command-errors.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "test/cli/optional-flags.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 54,
         "path": "test/curation/curation-store.test.ts"
       },
@@ -452,9 +547,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T03:10:09.878Z",
+  "generatedAt": "2027-01-02T04:37:16.622Z",
   "generatedFrom": {
-    "commit": "925f54929076d29cff0558238ea0679046eb6f4c"
+    "commit": "11c27bd2ea509183053c94e20b63467f5208fca4"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -466,73 +561,45 @@
   },
   "pairs": [
     {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/README.md",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/page.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
-      "a": ".github/workflows/ci.yml",
-      "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
-    },
-    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
@@ -553,16 +620,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-01T19:42:24-05:00",
+    "headDate": "2027-01-01T22:17:15-05:00",
     "inScopeFiles": 262,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 21,
+    "qualifyingCommits": 22,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T00:42:24.000Z",
+    "since": "2026-07-06T03:17:15.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
